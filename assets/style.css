@@ -256,3 +256,18 @@ ul.clean{padding-left:20px} ul.clean li{margin:4px 0}
 .cf-chk td{background:var(--gold-2);font-size:.8rem}.cf-chk td.num{white-space:nowrap}
 .cf-fm{font-size:.78rem;background:var(--ice);border-radius:8px;padding:6px 9px;margin-top:8px}
 @media (max-width:900px){.cf-main{grid-template-columns:1fr}.cf-pl{grid-template-columns:repeat(3,1fr)}}
+/* Fórmula viva del cuadro de financiación */
+.cf-fbar{padding:8px 16px 10px;border-bottom:1px solid var(--line);background:#f7f9fc}
+.cf-fh{font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.cf-fh b{color:var(--navy);font-size:.85rem}
+.cf-fb{margin-left:auto}.cf-fb .btn{padding:3px 9px;font-size:.75rem;margin-left:4px}
+.cf-k{padding:1px 7px;border-radius:8px;font-weight:700}.cf-k.up{background:var(--ok-bg);color:var(--ok)}.cf-k.dn{background:var(--bad-bg);color:var(--bad)}
+.cf-fml{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px}
+.cf-op{font-size:1.1rem;font-weight:700;color:var(--gold);padding:0 1px}
+.cf-bx{border:2px solid var(--navy);border-radius:9px;background:#fff;padding:3px 6px;text-align:center;min-width:74px;transition:background .25s,border-color .25s}
+.cf-bx.res{background:#f1ead2;border-color:var(--gold)}
+.cf-bt{display:block;font-size:.72rem;font-weight:700;color:var(--navy);line-height:1.15}
+.cf-bx b{display:block;font-size:1rem;color:var(--ink)}
+.cf-dl{display:block;font-size:.72rem;font-weight:700}.cf-dl.eq{font-weight:400;color:var(--muted);font-size:.66rem}
+.cf-bx.up{background:var(--ok-bg);border-color:var(--ok)}.cf-bx.up .cf-dl{color:var(--ok)}
+.cf-bx.dn{background:var(--bad-bg);border-color:var(--bad)}.cf-bx.dn .cf-dl{color:var(--bad)}

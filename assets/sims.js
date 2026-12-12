@@ -396,10 +396,10 @@
         note:'Plan de la hoja "ANALISIS Base": inversión de 3.000 y ventas +30 %. Las NOF (1.725) se reparten entre clientes, existencias y proveedores de forma estimada.'},
       {n:'Clarity 2006 financiado (capital + póliza)',y:['2005','2006'],a:y05,b:{...plan,k:3000,dcp:1400},
         note:'Mismo plan, cubriendo el déficit con una ampliación de capital de 3.000 y 750 más de póliza (ejemplo para ver el efecto).'}];
-    let P=PRE[0],v={},view='cuadro';
+    let P=PRE[0],v={},bv={},view='cuadro';
     const H={cl:'Clientes',ex:'Existencias',pr:'Proveedores',ot:'Otros acreedores'};
 
-    function calc(){const a=P.a,b=v,d={};
+    function calc(b=v){const a=P.a,d={};
       const fp2=a.fp+b.bn-b.dv+b.k, caja2=b.dcp+b.pr+b.ot+b.dlp+fp2-(b.cl+b.ex+b.inm);
       const y2={...b,fp:fp2,caja:caja2};LN.forEach(x=>d[x.id]=y2[x.id]-a[x.id]);
       const inv=d.inm+b.am, dnof=d.cl+d.ex-d.pr-d.ot, intN=b.gf*(1-T);
@@ -426,7 +426,7 @@
     const dot=c=>'<i class="cf-dot" style="background:'+CAT[c][0]+'"></i>';
 
     function build(){
-      v={...P.b};
+      v={...P.b};bv={...P.b};
       let h='<tr><th>Balance</th><th class="num">'+P.y[0]+'</th><th class="num">'+P.y[1]+'</th><th class="num">Var.</th><th>En el cuadro</th></tr>';
       LN.forEach((x,i)=>{
         if(i===0)h+='<tr class="cf-g"><td colspan="5">Activo</td></tr>';
@@ -449,6 +449,7 @@
         const dv=r.d[x.id];$('cf-d-'+x.id).innerHTML=R(dv)?sg(dv):'—';$('cf-t-'+x.id).innerHTML=tag(x,dv);});
       const ta=r.y2.caja+v.cl+v.ex+v.inm;$('cf-ta').textContent=nf(R(ta));$('cf-tp').textContent=nf(R(ta));
       $('cf-inv').innerHTML='Inversión bruta = Δ inmovilizado neto + amortización = '+sg(r.d.inm)+' + '+nf(v.am)+' = <b>'+nf(R(r.inv))+'</b> · Fondos propios = '+nf(P.a.fp)+' + Bº '+sg(v.bn)+(v.k?' + ampliación '+nf(v.k):'')+(v.dv?' − dividendos '+nf(v.dv):'')+' = <b>'+nf(R(r.y2.fp))+'</b>';
+      fml(r,calc(bv));
       $('cf-view').innerHTML=view==='cuadro'?cuadro(r):flujos(r);
       // Lectura
       const O=r.it.filter(x=>x.v>0&&x.c!=='bad').sort((a,b)=>b.v-a.v),A=r.it.filter(x=>x.v<0).sort((a,b)=>a.v-b.v),tot=r.it.filter(x=>x.v>0).reduce((s,x)=>s+x.v,0);
@@ -495,7 +496,23 @@
       h+='<div class="cf-fm"><b>Mismo resultado con el modelo NOF–FM:</b> Δ Caja = Δ FM − Δ NOF + Δ deuda a corto = '+sg(dFM)+' − ('+sg(r.dnof)+') + ('+sg(r.d.dcp)+') = <b>'+sg(r.d.caja)+'</b></div>';
       return '<p class="cf-intro">Las <b>mismas partidas</b> del cuadro de financiación, ordenadas por quién genera o consume el dinero: negocio → circulante e inversión → bancos → accionistas. Los colores son los del cuadro.</p>'+h;}
 
+    // Fórmula viva: Fondos generados − Dividendos = Autofinanciación + Deuda LP y capital − Inversiones = Δ FM − Δ NOF = Δ Caja / deuda CP
+    function fml(r,rb){
+      const q=(x,b)=>{const a=P.a;return {fg:b.bn+b.am,dv:b.dv,au:b.bn+b.am-b.dv,lp:(b.dlp-a.dlp)+b.k,inv:x.inv,fm:x.d.fp+x.d.dlp-x.d.inm,nof:x.dnof,cj:x.d.caja-x.d.dcp};};
+      const n=q(r,v),o=q(rb,bv);
+      // sentido: +1 si subir mejora la caja, −1 si la empeora
+      const B=[['fg','Fondos generados','Bº + amort.',1],['op','−'],['dv','Dividendos','',-1],['op','='],['au','Autofinanciación','',1,1],['op','+'],
+        ['lp','Deuda LP + capital','Δ LP + ampliación',1],['op','−'],['inv','Inversiones','inversión bruta',-1],['op','='],['fm','Δ FM','fondo de maniobra',1,1],['op','−'],
+        ['nof','Δ NOF','necesidades operativas',-1],['op','='],['cj','Δ Caja / deuda CP','caja '+sg(r.d.caja)+' · CP '+sg(r.d.dcp),1,1]];
+      let h='';
+      B.forEach(x=>{if(x[0]==='op'){h+='<span class="cf-op">'+x[1]+'</span>';return;}
+        const k=x[0],val=R(n[k]),dd=val-R(o[k]),eff=dd*x[3];
+        const cls=!dd?'':eff>0?' up':' dn';
+        h+='<div class="cf-bx'+(x[4]?' res':'')+cls+'"><span class="cf-bt">'+x[1]+'</span><b>'+nf(val)+'</b>'+
+          (dd?'<span class="cf-dl">'+(dd>0?'▲ ':'▼ ')+sg(dd)+'</span>':'<span class="cf-dl eq">'+(x[2]||'sin cambio')+'</span>')+'</div>';});
+      $('cf-fml').innerHTML=h;}
     PRE.forEach(p=>{const b=document.createElement('button');b.textContent=p.n;b.onclick=()=>{P=p;build();};$('cf-presets').appendChild(b);});
+    $('cf-fix').onclick=()=>{bv={...v};draw();};$('cf-reset').onclick=()=>{v={...bv};document.querySelectorAll('#sim-cf input[data-k]').forEach(n=>n.value=v[n.dataset.k]);draw();};
     document.querySelectorAll('#cf-tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('#cf-tabs button').forEach(x=>x.className='btn'+(x===b?'':' ghost'));draw();});
     $('cf-leg').innerHTML=Object.keys(CAT).filter(k=>k!=='bad').map(k=>dot(k)+CAT[k][1]).join(' &nbsp; ');
     build();
