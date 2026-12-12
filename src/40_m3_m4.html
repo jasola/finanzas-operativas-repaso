@@ -126,18 +126,18 @@
     <div class="card"><h4>4. Flujo del accionista (Clarity)</h4><div class="formula">FFacc = Bº neto + Amort. − ΔNOF − Inversiones + ΔDeuda</div><p>Lo que queda para el <b>accionista</b> después de atender la deuda. Sirve para calcular la TIR del inversor.</p></div>
   </div>
   <h2>Simulador: los flujos de caja como en el Excel de clase</h2>
-  <p>Solo mueves las <b>decisiones</b>: EBITDA, NOF, inversión, deuda, capital y dividendos. Amortización, intereses e impuestos <b>se calculan solos</b>. La tabla se lee de arriba abajo: cada bloque parte del flujo anterior. Pulsa <b>"Fijar como base"</b> y después toca un mando: la columna <b>Variación</b> te dice qué ha cambiado y en qué flujo.</p>
+  <p>Solo mueves las <b>decisiones</b>: EBITDA, NOF, inversión, deuda, capital y dividendos. Amortización, intereses e impuestos <b>se calculan solos</b>. La tabla se lee de arriba abajo: cada bloque parte del flujo anterior. Pulsa <b>"Fijar como base"</b> y toca un mando: verás a la vez en la tabla (columna <b>Var.</b>) y en la gráfica qué flujo cambia y cuánto.</p>
   <div class="sim" id="sim-flujos">
     <div class="sim-h"><b>Simulador · FGO → FCL → FCD → FCCapital</b><span class="pill">interactivo</span></div>
-    <div class="sim-b" style="grid-template-columns:minmax(230px,1fr) 1.5fr">
-      <div class="ctrl"><div class="presets" id="sf-presets"></div><div id="sf-ctrl"></div><p class="tip" id="sf-sup" style="font-size:.85rem"></p></div>
-      <div><table id="sf-table" style="font-size:.9rem"></table>
-        <div class="presets" style="margin-top:8px"><button class="btn" id="sf-fix">📌 Fijar como base</button><button class="btn ghost" id="sf-reset">↺ Volver a la base</button></div></div>
+    <div class="sf-top">
+      <div class="sf-bar"><span class="presets" id="sf-presets"></span><span class="sf-base"><button class="btn" id="sf-fix">📌 Fijar como base</button><button class="btn ghost" id="sf-reset">↺ Volver a la base</button></span></div>
+      <div class="ctrl" id="sf-ctrl"></div>
     </div>
-    <div style="padding:0 18px 18px">
-      <svg class="chart" id="sf-chart" viewBox="0 0 640 280" style="width:100%;max-width:820px;display:block;margin:6px auto 10px"></svg>
-      <div id="sf-verdict"></div>
+    <div class="sf-main">
+      <table id="sf-table"></table>
+      <div><svg class="chart" id="sf-chart" viewBox="0 0 420 360"></svg></div>
     </div>
+    <div class="sf-foot"><div id="sf-verdict"></div><p id="sf-sup"></p></div>
   </div>
   <div class="key"><b>Cómo encajan los flujos:</b> <b>FGO</b> = lo que genera el negocio con su actividad (EBIT × (1 − t) + amortización). <b>FCL</b> = FGO − NOF − inversiones: lo que queda para todos los financiadores. <b>FCD</b> = FCL ± deuda − intereses netos: lo que queda para el accionista (el "flujo del accionista" del Excel de Clarity). <b>FCCapital</b> = FCD + ampliación − dividendos: la variación de caja del año.</div>
 

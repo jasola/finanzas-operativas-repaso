@@ -183,3 +183,28 @@ ul.clean{padding-left:20px} ul.clean li{margin:4px 0}
   .sidebar,.topbar,.nextprev,.sim,.quiz-bar,.menu-btn{display:none!important}
   .main{margin:0} section.page{display:block!important;page-break-after:always} body{background:#fff}
 }
+
+/* Simulador de flujos: mandos, tabla y gráfica en una sola vista */
+#sim-flujos .sf-top{padding:10px 16px 4px;border-bottom:1px solid var(--line);background:#fbfcfe}
+#sim-flujos .sf-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}
+#sim-flujos .sf-bar .btn{padding:5px 10px;font-size:.8rem;margin:2px 3px 2px 0}
+#sim-flujos #sf-ctrl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}
+#sim-flujos #sf-ctrl label{margin:6px 0 0;font-size:.8rem}
+#sim-flujos #sf-ctrl input[type=number]{width:70px;font-size:.85rem;padding:2px 4px}
+#sim-flujos .sf-main{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;padding:10px 16px 0;align-items:start}
+#sim-flujos #sf-table{font-size:.84rem;margin:0}
+#sim-flujos #sf-table th,#sim-flujos #sf-table td{padding:4px 7px;white-space:nowrap}
+#sim-flujos #sf-table tr.tot td{font-size:.9rem}
+#sim-flujos #sf-chart{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+#sim-flujos .sf-foot{padding:8px 16px 14px}
+#sim-flujos .sf-foot .verdict{margin:0;font-size:.9rem}
+#sim-flujos #sf-sup{font-size:.78rem;color:var(--muted);margin:6px 0 0}
+@media (max-width:900px){
+  #sim-flujos #sf-ctrl{grid-template-columns:repeat(2,1fr)}
+  #sim-flujos .sf-main{grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px 0}
+  #sim-flujos #sf-table th,#sim-flujos #sf-table td{padding:3px 5px;font-size:.78rem}
+}
+@media (max-width:640px){
+  #sim-flujos #sf-ctrl{grid-template-columns:1fr}
+  #sim-flujos .sf-main{grid-template-columns:1fr}
+}

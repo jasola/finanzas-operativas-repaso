@@ -255,51 +255,47 @@
     }
     const defs=[
       {id:'e',label:'EBITDA',min:-300,max:3000,step:10,val:800},
-      {id:'dn',label:'Variación de NOF (+ si aumentan, − si se liberan)',min:-1000,max:2000,step:10,val:200},
-      {id:'cx',label:'Inversiones en inmovilizado',min:0,max:4000,step:10,val:300},
-      {id:'dd',label:'Deuda: nueva (+) o devolución (−)',min:-1500,max:3000,step:10,val:0},
+      {id:'dn',label:'Δ NOF (+ suben · − se liberan)',min:-1000,max:2000,step:10,val:200},
+      {id:'cx',label:'Inversiones',min:0,max:4000,step:10,val:300},
+      {id:'dd',label:'Deuda (+ nueva · − devolución)',min:-1500,max:3000,step:10,val:0},
       {id:'k',label:'Ampliación de capital',min:0,max:3000,step:10,val:0},
       {id:'dv',label:'Dividendos',min:0,max:1500,step:10,val:150}
     ];
     let base=null,cur=null;
     const ROWS=[
-      ['grp','Flujo de las operaciones'],
-      ['EBIT (EBITDA − amortización)',r=>r.ebit],
-      ['− Impuestos sobre el EBIT ('+SUP.t+' %)',r=>-r.impEbit],
-      ['+ Amortización (no es salida de caja)',r=>r.am],
-      ['tot','FGO · Flujo generado por las operaciones',r=>r.fgo,'Lo que genera el negocio con su actividad ordinaria.'],
-      ['grp','Inversión'],
-      ['− Variación de NOF',(r,s)=>-s.dn],
-      ['− Inversiones en inmovilizado',(r,s)=>-s.cx],
-      ['tot','FCL · Flujo de caja libre',r=>r.fcl,'Lo que queda tras invertir en el negocio, para todos los financiadores.'],
-      ['grp','Deuda'],
-      ['± Nueva deuda / devolución',(r,s)=>s.dd],
-      ['− Intereses × (1 − t)',r=>-r.intN],
-      ['tot','FCD · Flujo de caja tras la deuda',r=>r.fcd,'Lo que queda para el accionista tras atender a los bancos.'],
-      ['grp','Capital'],
-      ['+ Ampliación de capital',(r,s)=>s.k],
+      ['EBIT',r=>r.ebit],
+      ['− Impuestos ('+SUP.t+' %)',r=>-r.impEbit],
+      ['+ Amortización',r=>r.am],
+      ['tot','FGO',r=>r.fgo,'Flujo generado por las operaciones: lo que genera el negocio con su actividad ordinaria.'],
+      ['− Δ NOF',(r,s)=>-s.dn],
+      ['− Inversiones',(r,s)=>-s.cx],
+      ['tot','FCL',r=>r.fcl,'Flujo de caja libre: lo que queda tras invertir, para todos los financiadores.'],
+      ['± Deuda',(r,s)=>s.dd],
+      ['− Intereses × (1−t)',r=>-r.intN],
+      ['tot','FCD',r=>r.fcd,'Flujo tras la deuda: lo que queda para el accionista.'],
+      ['+ Ampliación',(r,s)=>s.k],
       ['− Dividendos',(r,s)=>-s.dv],
-      ['tot','FCCapital · Flujo tras el capital = variación de caja',r=>r.fcc,'Lo que de verdad cambia la tesorería al final del año.']
+      ['tot','FCCapital <small>(Δ caja)</small>',r=>r.fcc,'Flujo tras el capital: la variación de caja del año.']
     ];
     function cell(v,b){const d=Math.round(v)-Math.round(b);
       return '<td class="num">'+nf(Math.round(b)+0)+'</td><td class="num"><b>'+nf(Math.round(v)+0)+'</b></td><td class="num" style="color:'+(d>0?'var(--ok)':d<0?'var(--bad)':'#9fb0c3')+';font-weight:'+(d?700:400)+'">'+(d?sg(d):'—')+'</td>';}
     function draw(s){
       cur={...s};if(!base)base={...s};
       const r=calc(s),rb=calc(base);
-      let h='<tr><th></th><th class="num">Base</th><th class="num">Ahora</th><th class="num">Variación</th></tr>';
+      let h='<tr><th></th><th class="num">Base</th><th class="num">Ahora</th><th class="num">Var.</th></tr>';
       ROWS.forEach(x=>{
         if(x[0]==='grp'){h+='<tr><td colspan="4" style="background:var(--ice);color:var(--navy);font-weight:700;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase">'+x[1]+'</td></tr>';return;}
         if(x[0]==='tot'){const v=x[2](r,s),b=x[2](rb,base);h+='<tr class="tot" title="'+x[3]+'" style="background:'+(v>=0?'#eaf6ef':'#fbeaea')+'"><td>'+x[1]+'</td>'+cell(v,b)+'</tr>';return;}
-        h+='<tr><td style="padding-left:18px">'+x[0]+'</td>'+cell(x[1](r,s),x[1](rb,base))+'</tr>';
+        h+='<tr><td style="padding-left:14px">'+x[0]+'</td>'+cell(x[1](r,s),x[1](rb,base))+'</tr>';
       });
       $('sf-table').innerHTML=h;
       $('sf-sup').innerHTML='<b>Se calculan solos:</b> amortización = '+SUP.amBase+' del inmovilizado actual + inversión ÷ '+SUP.vida+' años = <b>'+nf(r.am)+'</b> · intereses = '+SUP.r+' % sobre la deuda media ('+nf(SUP.deuda0)+' actual'+(s.dd>0?' + la mitad de la nueva':'')+') = <b>'+nf(r.intereses)+'</b> · impuestos '+SUP.t+' %. Beneficio neto resultante: <b>'+nf(Math.round(r.bn)+0)+'</b>.'+(r.ebit<0?'<br><b>EBIT negativo:</b> el impuesto sale a favor (ahorro fiscal), por eso suma.':'');
       // Gráfica: los 4 flujos, base (contorno) y ahora (relleno)
       const F=[['FGO',r.fgo,rb.fgo],['FCL',r.fcl,rb.fcl],['FCD',r.fcd,rb.fcd],['FCCapital',r.fcc,rb.fcc]];
-      const svg=$('sf-chart'),W=640,H=280,top=28,bot=232,vals=F.flatMap(f=>[f[1],f[2]]).concat(0);
+      const svg=$('sf-chart'),W=420,H=360,top=34,bot=306,vals=F.flatMap(f=>[f[1],f[2]]).concat(0);
       const mx=Math.max(...vals),mn=Math.min(...vals),sc=(bot-top)/((mx-mn)||1),y=v=>top+(mx-v)*sc;
-      const gw=(W-60)/4,bw=gw*0.5;let g='<line x1="30" x2="'+(W-30)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#9fb0c3"/>';
-      const cx=i=>30+gw*i+gw/2;
+      const gw=(W-20)/4,bw=gw*0.62;let g='<line x1="10" x2="'+(W-10)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#9fb0c3"/>';
+      const cx=i=>10+gw*i+gw/2;
       g+='<polyline fill="none" stroke="#0f2a4a" stroke-width="2" stroke-dasharray="5 4" points="'+F.map((f,i)=>cx(i)+','+y(f[1])).join(' ')+'"/>';
       F.forEach((f,i)=>{const x=cx(i)-bw/2,v=f[1],b=f[2];
         g+='<rect x="'+x+'" y="'+Math.min(y(b),y(0))+'" width="'+bw+'" height="'+Math.max(Math.abs(y(b)-y(0)),1)+'" rx="5" fill="none" stroke="#9fb0c3" stroke-width="2" stroke-dasharray="4 3"/>';
@@ -307,8 +303,8 @@
         g+='<circle cx="'+cx(i)+'" cy="'+y(v)+'" r="4" fill="#0f2a4a"/>';
         g+='<text x="'+cx(i)+'" y="'+(v>=0?y(v)-9:y(v)+18)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2a4a">'+nf(Math.round(v)+0)+'</text>';
         g+='<text x="'+cx(i)+'" y="'+(H-26)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2a4a">'+f[0]+'</text>';
-        const d=Math.round(v)-Math.round(b);g+='<text x="'+cx(i)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11.5" fill="'+(d>0?C.ok:d<0?C.bad:'#5d6b7a')+'">'+(d?'vs base '+sg(d):'sin cambio')+'</text>';});
-      g+='<text x="'+(W-30)+'" y="16" text-anchor="end" font-size="11" fill="#5d6b7a">relleno = ahora · contorno discontinuo = base</text>';
+        const d=Math.round(v)-Math.round(b);g+='<text x="'+cx(i)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11.5" fill="'+(d>0?C.ok:d<0?C.bad:'#5d6b7a')+'">'+(d?sg(d):'=')+'</text>';});
+      g+='<text x="'+(W/2)+'" y="14" text-anchor="middle" font-size="11" fill="#5d6b7a">relleno = ahora · contorno discontinuo = base</text>';
       svg.innerHTML=g;
       // Lectura en palabras
       const t=[];
