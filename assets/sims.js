@@ -261,22 +261,54 @@
       {id:'k',label:'Ampliación de capital',min:0,max:3000,step:10,val:0},
       {id:'dv',label:'Dividendos',min:0,max:1500,step:10,val:150}
     ];
-    let base=null,cur=null;
+    let base=null,cur=null,openTip=null;
     const ROWS=[
       ['EBIT',r=>r.ebit],
       ['− Impuestos ('+SUP.t+' %)',r=>-r.impEbit],
       ['+ Amortización',r=>r.am],
-      ['tot','FGO',r=>r.fgo,'Flujo generado por las operaciones: lo que genera el negocio con su actividad ordinaria.'],
+      ['tot','FGO',r=>r.fgo,'fgo'],
       ['− Δ NOF',(r,s)=>-s.dn],
       ['− Inversiones',(r,s)=>-s.cx],
-      ['tot','FCL',r=>r.fcl,'Flujo de caja libre: lo que queda tras invertir, para todos los financiadores.'],
+      ['tot','FCL',r=>r.fcl,'fcl'],
       ['± Deuda',(r,s)=>s.dd],
       ['− Intereses × (1−t)',r=>-r.intN],
-      ['tot','FCD',r=>r.fcd,'Flujo tras la deuda: lo que queda para el accionista.'],
+      ['tot','FCD',r=>r.fcd,'fcd'],
       ['+ Ampliación',(r,s)=>s.k],
       ['− Dividendos',(r,s)=>-s.dv],
-      ['tot','FCCapital <small>(Δ caja)</small>',r=>r.fcc,'Flujo tras el capital: la variación de caja del año.']
+      ['tot','FCCapital <small>(Δ caja)</small>',r=>r.fcc,'fcc']
     ];
+    // Ventanas informativas de cada flujo: qué es, qué transmite, para qué decidir y cómo se calcula
+    const INFO={
+      fgo:{t:'FGO · Flujo generado por las operaciones',
+        que:'El dinero que genera la actividad ordinaria del negocio en el año (vender, producir, comprar), antes de invertir y de decidir cómo se financia.',
+        trans:'Es el "motor" de la empresa: indica si el negocio, tal como funciona, produce caja. Depende de la rentabilidad (margen y costes), no de la financiación.',
+        dec:'Si es bajo o negativo, el problema es de <b>rentabilidad</b>: hay que actuar sobre precios, margen o estructura, y no se arregla con más deuda. Marca cuánta inversión y cuánta deuda puede soportar el negocio.',
+        calc:'EBIT × (1 − t) + Amortizaciones   (≈ EBITDA − impuestos sobre el EBIT)',
+        now:(r,s)=>nf(Math.round(r.ebit))+' × (1 − '+SUP.t+' %) + '+nf(Math.round(r.am))+' = <b>'+nf(Math.round(r.fgo))+'</b>'},
+      fcl:{t:'FCL · Flujo de caja libre',
+        que:'Lo que queda del FGO después de invertir en el negocio: en NOF (clientes, existencias, proveedores) y en inmovilizado.',
+        trans:'La caja que genera el negocio para <b>todos</b> los que lo financian (bancos y accionistas). Dice si la empresa puede pagar su propio crecimiento.',
+        dec:'Si es negativo, el crecimiento o la inversión necesitan <b>financiación externa</b>: hay que decidir cuánta, si deuda o capital, y a qué plazo (Columba, Clarity). Muestra el efecto de las políticas de cobro, stock y pago, y es la base para valorar la empresa o una inversión.',
+        calc:'FGO − Δ NOF − Inversiones',
+        now:(r,s)=>nf(Math.round(r.fgo))+(s.dn>=0?' − '+nf(s.dn):' + '+nf(-s.dn))+' − '+nf(s.cx)+' = <b>'+nf(Math.round(r.fcl)+0)+'</b>'},
+      fcd:{t:'FCD · Flujo tras la deuda (flujo del accionista)',
+        que:'Lo que queda después de atender a los bancos: recibir o devolver deuda y pagar intereses (netos del ahorro fiscal).',
+        trans:'El dinero disponible para el <b>accionista</b>. Indica si la deuda es sostenible con lo que genera el negocio.',
+        dec:'Si es negativo de forma recurrente, la deuda es excesiva o tiene plazos inadecuados: renegociar, pedir carencia o alargar plazos (Fresatrice, Envases de Levante). Es el flujo con el que el inversor calcula su rentabilidad (TIR en Clarity). <b>Ojo:</b> si es positivo solo por deuda nueva, no lo ha generado el negocio.',
+        calc:'FCL ± nueva deuda / devolución − Intereses × (1 − t)   (= Bº neto + Amort. − Δ NOF − Inversiones + Δ Deuda)',
+        now:(r,s)=>nf(Math.round(r.fcl)+0)+(s.dd>=0?' + '+nf(s.dd):' − '+nf(-s.dd))+' − '+nf(Math.round(r.intN))+' = <b>'+nf(Math.round(r.fcd)+0)+'</b>'},
+      fcc:{t:'FCCapital · Flujo tras el capital = variación de caja',
+        que:'El resultado final del año en tesorería, después de las decisiones con los accionistas: ampliaciones de capital y dividendos.',
+        trans:'Si la caja <b>sube o baja</b>. Si baja más de lo disponible, aparecen los síntomas: póliza al límite, proveedores forzados, retrasos.',
+        dec:'¿Podemos repartir dividendos? ¿Hace falta ampliar capital o negociar más póliza? Conecta con el modelo NOF–FM: <b>Δ Caja = Δ FM − Δ NOF</b>.',
+        calc:'FCD + Ampliación de capital − Dividendos',
+        now:(r,s)=>nf(Math.round(r.fcd)+0)+' + '+nf(s.k)+' − '+nf(s.dv)+' = <b>'+nf(Math.round(r.fcc)+0)+'</b>'}
+    };
+    function pop(k,r,s){const I=INFO[k];
+      return '<span class="sf-pop" role="tooltip"><b class="sf-pt">'+I.t+'</b>'+
+        '<span><b>Qué es.</b> '+I.que+'</span><span><b>Qué información transmite.</b> '+I.trans+'</span>'+
+        '<span><b>Para qué sirve al decidir.</b> '+I.dec+'</span><span class="sf-pc"><b>Cómo se calcula:</b> '+I.calc+'</span>'+
+        '<span class="sf-pn"><b>Con tus datos:</b> '+I.now(r,s)+'</span></span>';}
     function cell(v,b){const d=Math.round(v)-Math.round(b);
       return '<td class="num">'+nf(Math.round(b)+0)+'</td><td class="num"><b>'+nf(Math.round(v)+0)+'</b></td><td class="num" style="color:'+(d>0?'var(--ok)':d<0?'var(--bad)':'#9fb0c3')+';font-weight:'+(d?700:400)+'">'+(d?sg(d):'—')+'</td>';}
     function draw(s){
@@ -285,7 +317,7 @@
       let h='<tr><th></th><th class="num">Base</th><th class="num">Ahora</th><th class="num">Var.</th></tr>';
       ROWS.forEach(x=>{
         if(x[0]==='grp'){h+='<tr><td colspan="4" style="background:var(--ice);color:var(--navy);font-weight:700;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase">'+x[1]+'</td></tr>';return;}
-        if(x[0]==='tot'){const v=x[2](r,s),b=x[2](rb,base);h+='<tr class="tot" title="'+x[3]+'" style="background:'+(v>=0?'#eaf6ef':'#fbeaea')+'"><td>'+x[1]+'</td>'+cell(v,b)+'</tr>';return;}
+        if(x[0]==='tot'){const v=x[2](r,s),b=x[2](rb,base);h+='<tr class="tot" style="background:'+(v>=0?'#eaf6ef':'#fbeaea')+'"><td><span class="sf-tip'+(x[3]==='fcd'||x[3]==='fcc'?' up':'')+(openTip===x[3]?' open':'')+'" tabindex="0" data-k="'+x[3]+'">'+x[1]+' <i class="sf-i">i</i>'+pop(x[3],r,s)+'</span></td>'+cell(v,b)+'</tr>';return;}
         h+='<tr><td style="padding-left:14px">'+x[0]+'</td>'+cell(x[1](r,s),x[1](rb,base))+'</tr>';
       });
       $('sf-table').innerHTML=h;
@@ -325,6 +357,9 @@
       $('sf-verdict').innerHTML='<div class="verdict '+(r.fcc>=0?'ok':'bad')+'">'+t.join(' ')+'</div>';
     }
     const st=controls($('sf-ctrl'),defs,draw);
+    // Pulsar la etiqueta fija la ventana (útil en móvil); pulsar fuera la cierra
+    $('sf-table').addEventListener('click',e=>{const t=e.target.closest('.sf-tip');if(!t)return;const k=t.dataset.k;openTip=openTip===k?null:k;draw(cur);e.stopPropagation();});
+    document.addEventListener('click',e=>{if(openTip&&!e.target.closest('#sf-table')){openTip=null;draw(cur);}});
     $('sf-fix').onclick=()=>{base={...cur};draw(cur);};
     $('sf-reset').onclick=()=>{st._set(base);};
     // Los ejemplos fijan también la base, para que las variaciones empiecen en cero
