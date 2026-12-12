@@ -125,6 +125,22 @@
     <div class="card"><h4>3. Flujo de fondos libre (Clarity)</h4><div class="formula">FCF = BAIT × (1 − t) + Amortizaciones − ΔNOF − Inversiones</div><p>El dinero que genera el negocio <b>para todos los financiadores</b> (sin tener en cuenta cómo se financia).</p></div>
     <div class="card"><h4>4. Flujo del accionista (Clarity)</h4><div class="formula">FFacc = Bº neto + Amort. − ΔNOF − Inversiones + ΔDeuda</div><p>Lo que queda para el <b>accionista</b> después de atender la deuda. Sirve para calcular la TIR del inversor.</p></div>
   </div>
+  <h2>Simulador: de dónde sale y adónde va cada euro</h2>
+  <p>Mueve los datos y pulsa cada flujo (1 a 5). El gráfico se lee de izquierda a derecha: parte del <b>EBITDA</b> y va restando o sumando hasta llegar a la <b>variación de caja</b>. Las barras con borde son los tres flujos "resultado": <b>flujo libre</b>, <b>flujo del accionista</b> y <b>variación de caja</b>.</p>
+  <div class="sim" id="sim-flujos">
+    <div class="sim-h"><b>Simulador · Los flujos de caja paso a paso</b><span class="pill">interactivo</span></div>
+    <div class="sim-b">
+      <div class="ctrl"><div class="presets" id="sf-presets"></div><div id="sf-ctrl"></div></div>
+      <div><div class="kpis" id="sf-kpis"></div><p class="tip">Pulsa abajo cada flujo (1 a 5): el gráfico resalta los pasos que lo forman y debajo se explica con tus números.</p></div>
+    </div>
+    <div style="padding:0 18px 18px">
+      <div class="quiz-bar" id="sf-tabs"></div>
+      <svg class="chart" id="sf-chart" viewBox="0 0 640 320" style="width:100%;max-width:900px;display:block;margin:6px auto 10px"></svg>
+      <div id="sf-detail"></div>
+    </div>
+  </div>
+  <div class="key"><b>Cómo encajan los flujos:</b> el <b>beneficio</b> dice si el negocio es rentable; los <b>fondos generados</b> son la caja "si nada más cambiara"; el <b>flujo libre</b> es lo que genera el negocio para todos sus financiadores; el <b>flujo del accionista</b>, lo que queda tras atender a los bancos; y la <b>variación de caja</b>, lo que de verdad cambia la tesorería después de dividendos y aportaciones de capital.</div>
+
   <h2>El estado de flujos / cuadro de financiación</h2>
   <div class="flow">
     <div class="box">Fondos generados<small>Bº + amort.</small></div><div class="arrow">−</div><div class="box">Dividendos</div><div class="arrow">=</div><div class="box gold">Autofinanciación</div><div class="arrow">+</div><div class="box">Deuda LP + capital</div><div class="arrow">−</div><div class="box">Inversiones</div><div class="arrow">=</div><div class="box gold">Δ FM</div><div class="arrow">−</div><div class="box">Δ NOF</div><div class="arrow">=</div><div class="box gold">Δ Caja / deuda CP</div>
