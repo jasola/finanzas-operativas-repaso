@@ -614,13 +614,23 @@
     <div class="box">Fondos generados<small>Bº + amort.</small></div><div class="arrow">−</div><div class="box">Dividendos</div><div class="arrow">=</div><div class="box gold">Autofinanciación</div><div class="arrow">+</div><div class="box">Deuda LP + capital</div><div class="arrow">−</div><div class="box">Inversiones</div><div class="arrow">=</div><div class="box gold">Δ FM</div><div class="arrow">−</div><div class="box">Δ NOF</div><div class="arrow">=</div><div class="box gold">Δ Caja / deuda CP</div>
   </div>
   <p>En el <b>cuadro de financiación</b> se comparan los balances de dos años: aumentos de activo y disminuciones de pasivo son <b>aplicaciones</b> (−); disminuciones de activo y aumentos de pasivo son <b>orígenes</b> (+). Siempre suman cero.</p>
-  <div class="card"><h4>Clarity: el flujo libre de los primeros años</h4>
-    <table><tr><th>miles €</th><th class="num">2006</th><th class="num">2007</th><th class="num">2008</th><th class="num">2009</th><th class="num">2010</th></tr>
-    <tr><td>BAIT(1−t) + amort.</td><td class="num">77</td><td class="num">753</td><td class="num">1.004</td><td class="num">1.346</td><td class="num">1.722</td></tr>
-    <tr><td>− Δ NOF</td><td class="num">−458</td><td class="num">−860</td><td class="num">−236</td><td class="num">−565</td><td class="num">−679</td></tr>
-    <tr><td>− Inversiones</td><td class="num">−3.000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
-    <tr class="tot"><td>Flujo libre</td><td class="num">−3.381</td><td class="num">−107</td><td class="num">768</td><td class="num">781</td><td class="num">1.043</td></tr></table>
-    <p>Crecer al 20 % anual con NOF ≈ 20 % de ventas consume caja cada año: el proyecto es muy rentable "en beneficio", pero necesita financiación paciente al principio.</p></div>
+  <h3>Simulador: del balance al cuadro de financiación… y a los flujos (caso Clarity)</h3>
+  <p>Parte de los <b>balances reales de Clarity</b>. Cambia cualquier partida del segundo año y mira cómo se clasifica sola en <b>origen</b> o <b>aplicación</b>. Después pulsa <b>"Verlo como flujos"</b>: son los mismos números reordenados en FGO → FCL → FCD → FCCapital. La caja no se toca: sale sola para que el balance cuadre.</p>
+  <div class="sim" id="sim-cf">
+    <div class="sim-h"><b>Simulador · Balance → Cuadro de financiación → Flujos</b><span class="pill">interactivo</span></div>
+    <div class="sf-top">
+      <div class="sf-bar"><span class="presets" id="cf-presets"></span><span class="sf-base" id="cf-tabs"><button class="btn" data-v="cuadro">Cuadro de financiación</button><button class="btn ghost" data-v="flujos">Verlo como flujos</button></span></div>
+    </div>
+    <div class="cf-main">
+      <div>
+        <table id="cf-bal"></table>
+        <div class="cf-pl" id="cf-pl"></div>
+        <p class="cf-small" id="cf-inv"></p>
+      </div>
+      <div id="cf-view"></div>
+    </div>
+    <div class="sf-foot"><div id="cf-verdict"></div><p class="cf-small"><span id="cf-leg"></span><br><span id="cf-note"></span></p></div>
+  </div>
   <div class="nextprev"><a class="btn ghost" href="#m4-clarity">← Clarity</a><a class="btn" href="#m5">Módulo 5: síntesis →</a></div>
 </section>
 <!-- ===================== MÓDULO 5 · SÍNTESIS ===================== -->

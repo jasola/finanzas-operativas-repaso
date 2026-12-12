@@ -222,3 +222,37 @@ ul.clean{padding-left:20px} ul.clean li{margin:4px 0}
 .sf-pt{display:block;color:var(--navy);font-size:.92rem;padding-bottom:4px;border-bottom:1px solid var(--line)}
 .sf-pc{background:var(--ice);border-radius:6px;padding:5px 7px;font-family:Consolas,monospace;font-size:.78rem}
 .sf-pn{color:var(--navy);background:var(--gold-2);border-radius:6px;padding:5px 7px}
+
+/* Simulador balance → cuadro de financiación → flujos */
+#sim-cf .sf-top{padding:10px 16px 6px;border-bottom:1px solid var(--line);background:#fbfcfe}
+#sim-cf .sf-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}
+#sim-cf .sf-bar .btn{padding:5px 10px;font-size:.8rem;margin:2px 3px 2px 0}
+.cf-main{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;padding:10px 16px 0;align-items:start}
+#cf-bal{font-size:.82rem;margin:0}
+#cf-bal th,#cf-bal td{padding:3px 6px;white-space:nowrap}
+#cf-bal input{width:70px;font-size:.82rem;padding:1px 4px;text-align:right}
+#cf-bal .cf-g td{background:var(--ice);color:var(--navy);font-weight:700;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px}
+#cf-bal .cf-calc td{background:#fbf6e8}
+#cf-bal .cf-tot td{font-weight:700;border-top:2px solid var(--navy);font-size:.8rem}
+.cf-dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+.cf-tg{font-size:.72rem;font-weight:700;padding:1px 6px;border-radius:8px;color:#8a9bb0}
+.cf-tg.or{background:var(--ok-bg);color:var(--ok)}.cf-tg.ap{background:var(--bad-bg);color:var(--bad)}.cf-tg.cj{color:var(--muted);font-weight:400}
+.cf-pl{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 10px;margin-top:8px;font-size:.76rem}
+.cf-pl label{display:flex;flex-direction:column;gap:2px;margin:0}
+.cf-pl input{width:100%;font-size:.82rem;padding:1px 4px}
+.cf-plh{grid-column:1/-1;font-weight:700;color:var(--navy);font-size:.78rem}
+.cf-small{font-size:.78rem;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.cf-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.8rem}
+.cf-ch{font-weight:700;font-size:.9rem;border-bottom:2px solid;margin-bottom:4px;padding-bottom:2px}
+.cf-ch small{font-weight:400;color:var(--muted);font-size:.72rem;display:block}
+.cf-ch.or{color:var(--ok);border-color:var(--ok)}.cf-ch.ap{color:var(--bad);border-color:var(--bad)}
+.cf-it{display:flex;gap:4px;align-items:flex-start;padding:3px 0;border-bottom:1px dashed var(--line)}
+.cf-it .cf-dot{margin-top:5px}.cf-it span{flex:1;line-height:1.25}.cf-it small{display:block;color:var(--muted);font-size:.7rem}
+.cf-sum{text-align:right;padding-top:4px;font-size:.82rem}
+#cf-view svg{width:100%;max-width:400px;display:block;margin:8px auto 0}
+.cf-intro{font-size:.8rem;margin:0 0 6px;color:var(--muted)}
+.cf-ft{font-size:.82rem;margin:0}.cf-ft td{padding:3px 7px}
+.cf-sub{display:block;color:var(--muted);font-size:.7rem;white-space:normal;padding-left:15px}
+.cf-chk td{background:var(--gold-2);font-size:.8rem}.cf-chk td.num{white-space:nowrap}
+.cf-fm{font-size:.78rem;background:var(--ice);border-radius:8px;padding:6px 9px;margin-top:8px}
+@media (max-width:900px){.cf-main{grid-template-columns:1fr}.cf-pl{grid-template-columns:repeat(3,1fr)}}
