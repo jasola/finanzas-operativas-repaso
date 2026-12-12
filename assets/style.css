@@ -196,8 +196,8 @@ ul.clean{padding-left:20px} ul.clean li{margin:4px 0}
 #sim-flujos #sf-table th,#sim-flujos #sf-table td{padding:4px 7px;white-space:nowrap}
 #sim-flujos #sf-table tr.tot td{font-size:.9rem}
 #sim-flujos #sf-chart{width:100%;max-width:480px;height:auto;display:block;margin:0 auto}
-#sim-flujos .sf-foot{padding:8px 16px 14px}
-#sim-flujos .sf-foot .verdict{margin:0;font-size:.9rem}
+.sim .sf-foot{padding:10px 16px 16px}
+.sim .sf-foot .verdict{margin:0;font-size:.9rem}
 #sim-flujos #sf-sup{font-size:.78rem;color:var(--muted);margin:6px 0 0}
 @media (max-width:900px){
   #sim-flujos #sf-ctrl{grid-template-columns:repeat(2,1fr)}
@@ -271,3 +271,17 @@ ul.clean{padding-left:20px} ul.clean li{margin:4px 0}
 .cf-dl{display:block;font-size:.72rem;font-weight:700}.cf-dl.eq{font-weight:400;color:var(--muted);font-size:.66rem}
 .cf-bx.up{background:var(--ok-bg);border-color:var(--ok)}.cf-bx.up .cf-dl{color:var(--ok)}
 .cf-bx.dn{background:var(--bad-bg);border-color:var(--bad)}.cf-bx.dn .cf-dl{color:var(--bad)}
+.cf-main>div{min-width:0}
+@media (max-width:640px){
+  .cf-main{padding:8px 8px 0;gap:12px}
+  .cf-main>div:first-child{overflow-x:auto}
+  #cf-bal th,#cf-bal td{padding:3px 4px;font-size:.72rem}
+  #cf-bal input{width:56px;font-size:.74rem}
+  .cf-tg{font-size:.64rem;padding:1px 4px}
+  .cf-cols{grid-template-columns:1fr}
+  .cf-pl{grid-template-columns:repeat(2,1fr)}
+  .cf-fbar{padding:8px 8px 10px}.cf-fb{margin-left:0}
+  .cf-bx{min-width:64px;padding:3px 4px}.cf-bt{font-size:.66rem}.cf-bx b{font-size:.9rem}
+  .sim .sf-foot{padding:10px 10px 14px}
+  .sf-top{padding:8px 10px 4px!important}
+}

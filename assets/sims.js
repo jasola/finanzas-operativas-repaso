@@ -28,20 +28,20 @@
 
   /* SVG helpers */
   function svgBars(svg,items,o){ // items: {l,v,c}
-    o=o||{};const W=640,H=+svg.getAttribute('viewBox').split(' ')[3],pad=46,base=H-44;
+    o=o||{};const W=640,H=+svg.getAttribute("viewBox").split(" ")[3],pad=46;
     const vals=items.map(i=>i.v).concat(o.lines?o.lines.map(l=>l.v):[]);
-    const max=Math.max(1,...vals.map(Math.abs)),hasNeg=vals.some(v=>v<0);
+    const max=Math.max(1,...vals.map(Math.abs)),hasNeg=vals.some(v=>v<0),base=H-44-(hasNeg?20:0); // con negativos se reserva sitio para su cifra
     const top=24,zero=hasNeg?top+(base-top)*(Math.max(...vals,0)/(Math.max(...vals,0)+Math.abs(Math.min(...vals,0))||1)):base;
     const sc=(base-top)/(hasNeg?(Math.max(...vals,0)+Math.abs(Math.min(...vals,0))):max);
     const bw=Math.min(90,(W-pad*2)/items.length*0.6),gap=(W-pad*2)/items.length;
-    let s='<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+zero+'" y2="'+zero+'" stroke="#9fb0c3"/>';
+    let s='<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+zero+'" y2="'+zero+'" stroke="#9fb0c3"/>',lb='';
     items.forEach((it,i)=>{const x=pad+gap*i+(gap-bw)/2,h=Math.abs(it.v)*sc,y=it.v>=0?zero-h:zero;
       s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(h,1)+'" rx="6" fill="'+it.c+'"/>';
-      s+='<text x="'+(x+bw/2)+'" y="'+(it.v>=0?y-6:y+h+15)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2a4a">'+nf(it.v)+'</text>';
+      lb+='<text x="'+(x+bw/2)+'" y="'+(it.v>=0?y-6:y+h+15)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2a4a" stroke="#fff" stroke-width="4" paint-order="stroke">'+nf(it.v)+'</text>';
       s+='<text x="'+(x+bw/2)+'" y="'+(H-22)+'" text-anchor="middle" font-size="12.5" fill="#1c2733">'+it.l+'</text>';
       if(it.l2)s+='<text x="'+(x+bw/2)+'" y="'+(H-7)+'" text-anchor="middle" font-size="11" fill="#5d6b7a">'+it.l2+'</text>';});
     (o.lines||[]).forEach(l=>{const y=zero-l.v*sc;s+='<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+y+'" y2="'+y+'" stroke="'+l.c+'" stroke-width="2.5" stroke-dasharray="7 5"/><text x="'+(W-pad)+'" y="'+(y-6)+'" text-anchor="end" font-size="12" font-weight="700" fill="'+l.c+'">'+l.l+' '+nf(l.v)+'</text>';});
-    svg.innerHTML=s;
+    svg.innerHTML=s+lb; // las cifras de las barras van encima de las líneas de referencia
   }
   const C={navy:'#0f2a4a',blue:'#2c6aa0',sky:'#5ea3d8',gold:'#c9a14a',ok:'#2e8b57',bad:'#c0392b',grey:'#9fb0c3'};
 
