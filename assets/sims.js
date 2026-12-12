@@ -235,86 +235,98 @@
       $('sk-verdict').innerHTML=verdict(de>5?'bad':pctN>0.3?'warn':'ok',(de>5?'Demasiada deuda para el EBITDA: el banco difícilmente la daría y el riesgo para la familia es alto. ':'')+(pctN>0?'La familia cede un '+pct(pctN)+' de la empresa. ':'La familia mantiene el 100 %. ')+'Recuerda: la deuda hay que devolverla pase lo que pase; el socio cobra si hay dividendos o plusvalía.');});
   }
 
-  /* 10 · Flujos de caja paso a paso */
+  /* 10 · Flujos de caja (estructura del Excel de clase) */
   if($('sim-flujos')){
-    const sg=v=>(v>0?'+':'')+nf(v);
-    const mi=v=>v>=0?' − '+nf(v):' + '+nf(-v), pl=v=>v>=0?' + '+nf(v):' − '+nf(-v);
-    let tab=2,last=null;
-    const TABS=['1 · Beneficio','2 · Fondos generados','3 · Flujo libre (FCF)','4 · Flujo del accionista','5 · Variación de caja'];
-    const tabsBox=$('sf-tabs');
-    TABS.forEach((t,i)=>{const b=document.createElement('button');b.className='btn ghost';b.textContent=t;b.onclick=()=>{tab=i;draw(last);};tabsBox.appendChild(b);});
-    const row=(l,v,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td><td class="num">'+(typeof v==='number'?sg(v):v)+'</td></tr>';
-
-    function waterfall(svg,steps,hl){
-      const W=640,H=320,pad=18,base=262,top=26;let run=0;const pts=[];
-      steps.forEach(s=>{if(s.tot){pts.push([0,run]);}else{pts.push([run,run+s.v]);run+=s.v;}});
-      const all=pts.flat(),mx=Math.max(...all,0),mn=Math.min(...all,0),sc=(base-top)/((mx-mn)||1),y=v=>top+(mx-v)*sc;
-      const gw=(W-pad*2)/steps.length,bw=gw*0.7;
-      let g='<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#9fb0c3"/>';
-      steps.forEach((s,i)=>{const p=pts[i],x=pad+gw*i+(gw-bw)/2,y1=y(Math.max(p[0],p[1])),h=Math.max(Math.abs(y(p[0])-y(p[1])),1.5);
-        const v=(s.tot?p[1]:s.v)+0,on=hl.includes(i);
-        let col=s.tot?(v>=0?C.ok:C.bad):(i===0?C.navy:(v>=0?C.sky:C.gold));
-        g+='<g opacity="'+(on?1:0.18)+'"><rect x="'+x+'" y="'+y1+'" width="'+bw+'" height="'+h+'" rx="4" fill="'+col+'"'+(s.tot?' stroke="#0f2a4a" stroke-width="1.5"':'')+'/>';
-        g+='<text x="'+(x+bw/2)+'" y="'+(y1-5)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#0f2a4a">'+nf(v)+'</text>';
-        s.l.split('|').forEach((ln,k)=>{g+='<text x="'+(x+bw/2)+'" y="'+(H-42+k*12)+'" text-anchor="middle" font-size="10" fill="#1c2733"'+(s.tot?' font-weight="700"':'')+'>'+ln+'</text>';});
-        g+='</g>';});
-      svg.innerHTML=g;
+    // Supuestos que se autocalculan
+    const SUP={t:25, amBase:150, vida:10, deuda0:1500, r:5};
+    const sg=v=>{v=Math.round(v)+0;return (v>0?'+':'')+nf(v);};
+    function calc(s){
+      const am=SUP.amBase+s.cx/SUP.vida;                 // amortización: inmovilizado previo + inversión nueva a 10 años
+      const ebit=s.e-am;
+      const impEbit=ebit*SUP.t/100;
+      const fgo=ebit-impEbit+am;                          // FGO = EBIT(1−t) + amortización
+      const fcl=fgo-s.dn-s.cx;                            // FCL = FGO − ΔNOF − inversiones
+      const intereses=(SUP.deuda0+Math.max(s.dd,0)/2)*SUP.r/100; // interés sobre la deuda media
+      const intN=intereses*(1-SUP.t/100);
+      const fcd=fcl+s.dd-intN;                            // FCD = FCL + Δdeuda − intereses(1−t)
+      const fcc=fcd+s.k-s.dv;                             // FCCapital = FCD + ampliación − dividendos
+      const bn=(ebit-intereses)*(1-SUP.t/100);
+      return {am,ebit,impEbit,fgo,fcl,intereses,intN,fcd,fcc,bn};
     }
-
+    const defs=[
+      {id:'e',label:'EBITDA',min:-300,max:3000,step:10,val:800},
+      {id:'dn',label:'Variación de NOF (+ si aumentan, − si se liberan)',min:-1000,max:2000,step:10,val:200},
+      {id:'cx',label:'Inversiones en inmovilizado',min:0,max:4000,step:10,val:300},
+      {id:'dd',label:'Deuda: nueva (+) o devolución (−)',min:-1500,max:3000,step:10,val:0},
+      {id:'k',label:'Ampliación de capital',min:0,max:3000,step:10,val:0},
+      {id:'dv',label:'Dividendos',min:0,max:1500,step:10,val:150}
+    ];
+    let base=null,cur=null;
+    const ROWS=[
+      ['grp','Flujo de las operaciones'],
+      ['EBIT (EBITDA − amortización)',r=>r.ebit],
+      ['− Impuestos sobre el EBIT ('+SUP.t+' %)',r=>-r.impEbit],
+      ['+ Amortización (no es salida de caja)',r=>r.am],
+      ['tot','FGO · Flujo generado por las operaciones',r=>r.fgo,'Lo que genera el negocio con su actividad ordinaria.'],
+      ['grp','Inversión'],
+      ['− Variación de NOF',(r,s)=>-s.dn],
+      ['− Inversiones en inmovilizado',(r,s)=>-s.cx],
+      ['tot','FCL · Flujo de caja libre',r=>r.fcl,'Lo que queda tras invertir en el negocio, para todos los financiadores.'],
+      ['grp','Deuda'],
+      ['± Nueva deuda / devolución',(r,s)=>s.dd],
+      ['− Intereses × (1 − t)',r=>-r.intN],
+      ['tot','FCD · Flujo de caja tras la deuda',r=>r.fcd,'Lo que queda para el accionista tras atender a los bancos.'],
+      ['grp','Capital'],
+      ['+ Ampliación de capital',(r,s)=>s.k],
+      ['− Dividendos',(r,s)=>-s.dv],
+      ['tot','FCCapital · Flujo tras el capital = variación de caja',r=>r.fcc,'Lo que de verdad cambia la tesorería al final del año.']
+    ];
+    function cell(v,b){const d=Math.round(v)-Math.round(b);
+      return '<td class="num">'+nf(Math.round(b)+0)+'</td><td class="num"><b>'+nf(Math.round(v)+0)+'</b></td><td class="num" style="color:'+(d>0?'var(--ok)':d<0?'var(--bad)':'#9fb0c3')+';font-weight:'+(d?700:400)+'">'+(d?sg(d):'—')+'</td>';}
     function draw(s){
-      if(!s)return;last=s;
-      const t=s.t/100,ebit=s.e-s.am,bai=ebit-s.i,tax=bai*t,bn=bai-tax,fg=bn+s.am,autof=fg-s.dv;
-      const tEbit=ebit*t,fcf=s.e-tEbit-s.dn-s.cx,intN=s.i*(1-t),facc=fcf-intN+s.dd,dfm=autof+s.dd+s.k-s.cx,dc=dfm-s.dn;
-      $('sf-kpis').innerHTML=kpi('Beneficio neto',nf(bn),bn>=0?'':'bad')+kpi('Fondos generados',nf(fg),fg>=0?'':'bad')+
-        kpi('Flujo libre (FCF)',nf(fcf),fcf>=0?'ok':'bad')+kpi('Flujo del accionista',nf(facc),facc>=0?'ok':'bad')+kpi('Variación de caja',sg(dc),dc>=0?'ok':'bad');
-      const steps=[{l:'EBITDA',v:s.e},{l:'Impuestos|s/ EBIT',v:-tEbit},{l:'Δ NOF',v:-s.dn},{l:'Inversiones',v:-s.cx},{l:'FLUJO|LIBRE',tot:1},
-        {l:'Intereses|×(1−t)',v:-intN},{l:'Δ Deuda',v:s.dd},{l:'FLUJO|ACCIONISTA',tot:1},{l:'Capital',v:s.k},{l:'Dividendos',v:-s.dv},{l:'Δ CAJA',tot:1}];
-      const HL=[[0],[0],[0,1,2,3,4],[0,1,2,3,4,5,6,7],[0,1,2,3,4,5,6,7,8,9,10]];
-      waterfall($('sf-chart'),steps,HL[tab]);
-      [...tabsBox.children].forEach((b,i)=>b.className='btn'+(i===tab?'':' ghost'));
-      let h='';
-      if(tab===0){
-        h='<div class="grid g2"><div><table>'+row('EBITDA',s.e)+row('− Amortizaciones',-s.am)+row('= EBIT (BAII)',ebit,'tot')+row('− Gastos financieros (intereses)',-s.i)+row('= Beneficio antes de impuestos',bai,'tot')+row('− Impuestos ('+s.t+' %)',-tax)+row('= BENEFICIO NETO',bn,'tot')+'</table>'+(bai<0?'<p class="tip">Con pérdidas, el impuesto sale negativo: suponemos que la pérdida genera un ahorro fiscal aprovechable.</p>':'')+'</div>'+
-          '<div><p><b>Qué mide:</b> si el negocio es <b>rentable</b>. No dice cuánto dinero entra.</p><p><b>Por qué no es caja:</b> resta las amortizaciones (un gasto que no es una salida de dinero este año) y no recoge el dinero que metemos en <b>NOF</b> ni en <b>inversiones</b>, ni lo que pedimos o devolvemos al banco.</p>'+
-          '<p class="tip">Compara: beneficio '+nf(bn)+' frente a variación de caja '+sg(dc)+'. '+(Math.abs(bn-dc)>Math.abs(bn)*0.2+1?'<b>Muy distintos</b>: mira los pasos 2 a 5 para ver dónde está la diferencia.':'Parecidos este año, pero no es lo normal.')+'</p></div></div>';
-      } else if(tab===1){
-        h='<div class="grid g2"><div><table>'+row('Beneficio neto',bn)+row('+ Amortizaciones (no son salida de caja)',s.am)+row('= FONDOS GENERADOS',fg,'tot')+row('− Dividendos',-s.dv)+row('= AUTOFINANCIACIÓN',autof,'tot')+'</table></div>'+
-          '<div><p><b>Qué mide:</b> la caja que daría el año <b>si no cambiaran las NOF ni se invirtiera</b>. Es una aproximación rápida de la capacidad de generar dinero.</p><p><b>Quién lo mira:</b> el <b>banco</b>, que lo compara con las cuotas de principal que hay que devolver (Envases de Levante). La <b>autofinanciación</b> es lo que se queda en la empresa para crecer.</p>'+
-          (s.dn>0?'<p class="warn">Ojo: este año las NOF suben '+nf(s.dn)+'. La caja real será menor que los fondos generados. Por eso no basta con este flujo.</p>':'<p class="tip">Este año las NOF '+(s.dn<0?'bajan '+nf(-s.dn)+' y liberan caja':'no cambian')+'.</p>')+'</div></div>';
-      } else if(tab===2){
-        h='<div class="grid g2"><div><table>'+row('EBITDA',s.e)+row('− Impuestos sobre el EBIT ('+s.t+' % × '+nf(ebit)+')',-tEbit)+row('− Aumento de NOF',-s.dn)+row('− Inversiones en inmovilizado',-s.cx)+row('= FLUJO DE FONDOS LIBRE',fcf,'tot')+'</table>'+
-          '<p class="formula">FCF = BAIT×(1−t) + Amort − ΔNOF − Inversiones = '+nf(ebit*(1-t))+pl(s.am)+mi(s.dn)+mi(s.cx)+' = '+nf(fcf)+'</p></div>'+
-          '<div><p><b>Qué mide:</b> el dinero que genera <b>el negocio</b> para <b>todos</b> los que lo financian (bancos y accionistas), <b>antes</b> de decidir cómo se financia. Es la pregunta de Ofipro: <i>¿genera dinero el negocio?</i></p><p><b>Por qué impuestos sobre el EBIT:</b> se calcula como si la empresa no tuviera deuda. El efecto de los intereses se recoge en el paso siguiente.</p>'+
-          (fcf<0?'<div class="verdict bad">El negocio <b>consume</b> '+nf(-fcf)+'. Alguien (banco o socios) tiene que ponerlo. Pasa al crecer o invertir: Columba, Clarity 2006.</div>':'<div class="verdict ok">El negocio <b>genera</b> '+nf(fcf)+' para pagar intereses, devolver deuda y remunerar al accionista.</div>')+'</div></div>';
-      } else if(tab===3){
-        h='<div class="grid g2"><div><table>'+row('Flujo de fondos libre',fcf)+row('− Intereses × (1 − '+s.t+' %)',-intN)+row(s.dd>=0?'+ Nueva deuda neta':'− Devolución de deuda',s.dd)+row('= FLUJO DEL ACCIONISTA',facc,'tot')+'</table>'+
-          '<p class="formula">Comprobación: Bº + Amort − ΔNOF − Inv + ΔDeuda = '+nf(bn)+pl(s.am)+mi(s.dn)+mi(s.cx)+pl(s.dd)+' = '+nf(bn+s.am-s.dn-s.cx+s.dd)+'</p></div>'+
-          '<div><p><b>Qué mide:</b> lo que queda para el <b>accionista</b> después de atender a los bancos. Con este flujo el nuevo socio de Clarity calcula su rentabilidad (TIR).</p><p><b>¿Por qué intereses × (1−t)?</b> Los intereses son deducibles: cada euro de interés ahorra '+s.t+' céntimos de impuestos. El coste real es '+nf(intN)+', no '+nf(s.i)+'.</p>'+
-          (s.dd>0?'<p class="warn">'+nf(s.dd)+' de este flujo viene de <b>nueva deuda</b>: es dinero prestado, no generado por el negocio.</p>':s.dd<0?'<p class="tip">Se devuelven '+nf(-s.dd)+' de deuda: el accionista "paga" esa devolución.</p>':'')+'</div></div>';
-      } else {
-        h='<div class="grid g2"><div><table>'+row('Fondos generados (Bº + amort.)',fg)+row('− Dividendos',-s.dv)+row('= Autofinanciación',autof,'tot')+row('+ Deuda a largo (neta)',s.dd)+row('+ Ampliación de capital',s.k)+row('− Inversiones',-s.cx)+row('= Variación del FONDO DE MANIOBRA',dfm,'tot')+row('− Aumento de NOF',-s.dn)+row('= VARIACIÓN DE CAJA',dc,'tot')+'</table></div>'+
-          '<div><p><b>Qué mide:</b> lo que de verdad cambia la tesorería. Es el <b>estado de flujos</b> visto en Carrefour, y une el modelo <b>NOF–FM</b> con la caja: <b>Δ Caja = Δ FM − Δ NOF</b>.</p>'+
-          '<p>También sale del gráfico: flujo del accionista '+nf(facc)+' + capital '+nf(s.k)+' − dividendos '+nf(s.dv)+' = <b>'+sg(dc)+'</b>.</p>'+
-          (dc<0?'<div class="verdict bad">La caja baja '+nf(-dc)+'. Si no hay saldo suficiente, harán falta más recursos negociados (póliza) o aparecerán los síntomas: proveedores forzados, banco al límite…</div>':'<div class="verdict ok">La caja sube '+nf(dc)+'.'+(s.dd>0||s.k>0?' Pero mira de dónde viene: '+(s.dd>0?'deuda '+nf(s.dd)+' ':'')+(s.k>0?'capital '+nf(s.k):'')+'.':'')+'</div>')+'</div></div>';
-      }
-      $('sf-detail').innerHTML=h;
+      cur={...s};if(!base)base={...s};
+      const r=calc(s),rb=calc(base);
+      let h='<tr><th></th><th class="num">Base</th><th class="num">Ahora</th><th class="num">Variación</th></tr>';
+      ROWS.forEach(x=>{
+        if(x[0]==='grp'){h+='<tr><td colspan="4" style="background:var(--ice);color:var(--navy);font-weight:700;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase">'+x[1]+'</td></tr>';return;}
+        if(x[0]==='tot'){const v=x[2](r,s),b=x[2](rb,base);h+='<tr class="tot" title="'+x[3]+'" style="background:'+(v>=0?'#eaf6ef':'#fbeaea')+'"><td>'+x[1]+'</td>'+cell(v,b)+'</tr>';return;}
+        h+='<tr><td style="padding-left:18px">'+x[0]+'</td>'+cell(x[1](r,s),x[1](rb,base))+'</tr>';
+      });
+      $('sf-table').innerHTML=h;
+      $('sf-sup').innerHTML='<b>Se calculan solos:</b> amortización = '+SUP.amBase+' del inmovilizado actual + inversión ÷ '+SUP.vida+' años = <b>'+nf(r.am)+'</b> · intereses = '+SUP.r+' % sobre la deuda media ('+nf(SUP.deuda0)+' actual'+(s.dd>0?' + la mitad de la nueva':'')+') = <b>'+nf(r.intereses)+'</b> · impuestos '+SUP.t+' %. Beneficio neto resultante: <b>'+nf(Math.round(r.bn)+0)+'</b>.'+(r.ebit<0?'<br><b>EBIT negativo:</b> el impuesto sale a favor (ahorro fiscal), por eso suma.':'');
+      // Gráfica: los 4 flujos, base (contorno) y ahora (relleno)
+      const F=[['FGO',r.fgo,rb.fgo],['FCL',r.fcl,rb.fcl],['FCD',r.fcd,rb.fcd],['FCCapital',r.fcc,rb.fcc]];
+      const svg=$('sf-chart'),W=640,H=280,top=28,bot=232,vals=F.flatMap(f=>[f[1],f[2]]).concat(0);
+      const mx=Math.max(...vals),mn=Math.min(...vals),sc=(bot-top)/((mx-mn)||1),y=v=>top+(mx-v)*sc;
+      const gw=(W-60)/4,bw=gw*0.5;let g='<line x1="30" x2="'+(W-30)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#9fb0c3"/>';
+      const cx=i=>30+gw*i+gw/2;
+      g+='<polyline fill="none" stroke="#0f2a4a" stroke-width="2" stroke-dasharray="5 4" points="'+F.map((f,i)=>cx(i)+','+y(f[1])).join(' ')+'"/>';
+      F.forEach((f,i)=>{const x=cx(i)-bw/2,v=f[1],b=f[2];
+        g+='<rect x="'+x+'" y="'+Math.min(y(b),y(0))+'" width="'+bw+'" height="'+Math.max(Math.abs(y(b)-y(0)),1)+'" rx="5" fill="none" stroke="#9fb0c3" stroke-width="2" stroke-dasharray="4 3"/>';
+        g+='<rect x="'+(x+6)+'" y="'+Math.min(y(v),y(0))+'" width="'+(bw-12)+'" height="'+Math.max(Math.abs(y(v)-y(0)),1)+'" rx="4" fill="'+(v>=0?C.ok:C.bad)+'" opacity=".9"/>';
+        g+='<circle cx="'+cx(i)+'" cy="'+y(v)+'" r="4" fill="#0f2a4a"/>';
+        g+='<text x="'+cx(i)+'" y="'+(v>=0?y(v)-9:y(v)+18)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2a4a">'+nf(Math.round(v)+0)+'</text>';
+        g+='<text x="'+cx(i)+'" y="'+(H-26)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2a4a">'+f[0]+'</text>';
+        const d=Math.round(v)-Math.round(b);g+='<text x="'+cx(i)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11.5" fill="'+(d>0?C.ok:d<0?C.bad:'#5d6b7a')+'">'+(d?'vs base '+sg(d):'sin cambio')+'</text>';});
+      g+='<text x="'+(W-30)+'" y="16" text-anchor="end" font-size="11" fill="#5d6b7a">relleno = ahora · contorno discontinuo = base</text>';
+      svg.innerHTML=g;
+      // Lectura en palabras
+      const t=[];
+      t.push('El negocio genera <b>'+nf(Math.round(r.fgo))+'</b> con sus operaciones (FGO).');
+      t.push((s.dn+s.cx>0?'Invertir en NOF e inmovilizado consume <b>'+nf(Math.round(s.dn+s.cx))+'</b>':'La liberación de NOF aporta <b>'+nf(Math.round(-(s.dn+s.cx)))+'</b>')+', y queda un flujo libre de <b>'+nf(Math.round(r.fcl)+0)+'</b>'+(r.fcl<0?': el negocio <b>no se autofinancia</b> y alguien tiene que poner ese dinero.':'.'));
+      t.push('Con la deuda ('+(s.dd>0?'entran '+nf(s.dd):s.dd<0?'se devuelven '+nf(-s.dd):'sin cambios')+' y se pagan '+nf(Math.round(r.intN))+' de intereses netos) el flujo queda en <b>'+nf(Math.round(r.fcd)+0)+'</b>.');
+      t.push('Tras '+(s.k?'la ampliación de '+nf(s.k)+' y ':'')+'los dividendos ('+nf(s.dv)+'), la caja '+(r.fcc>=0?'<b>sube '+nf(Math.round(r.fcc))+'</b>.':'<b>baja '+nf(Math.round(-r.fcc))+'</b>: habrá que tirar de póliza o aparecerán los síntomas (proveedores forzados, banco al límite).'));
+      $('sf-verdict').innerHTML='<div class="verdict '+(r.fcc>=0?'ok':'bad')+'">'+t.join(' ')+'</div>';
     }
-    const st=controls($('sf-ctrl'),[
-      {id:'e',label:'EBITDA',min:-500,max:5000,step:10,val:800},
-      {id:'am',label:'Amortizaciones',min:0,max:1500,step:10,val:150},
-      {id:'i',label:'Gastos financieros (intereses)',min:0,max:800,step:5,val:80},
-      {id:'t',label:'Tipo impositivo (%)',min:0,max:40,step:1,val:25},
-      {id:'dn',label:'Aumento de NOF (− si bajan)',min:-1500,max:3000,step:10,val:200},
-      {id:'cx',label:'Inversiones en inmovilizado',min:0,max:5000,step:10,val:250},
-      {id:'dd',label:'Nueva deuda (− si se devuelve)',min:-2000,max:4000,step:10,val:0},
-      {id:'k',label:'Ampliación de capital',min:0,max:4000,step:10,val:0},
-      {id:'dv',label:'Dividendos',min:0,max:2000,step:10,val:150}
-    ],draw);
-    presets($('sf-presets'),[
-      {n:'Empresa madura',v:{e:1000,am:200,i:100,t:25,dn:50,cx:200,dd:-200,k:0,dv:300}},
-      {n:'Crecimiento rápido (tipo Columba)',v:{e:600,am:50,i:60,t:25,dn:700,cx:100,dd:300,k:0,dv:0}},
-      {n:'Gran inversión (tipo Clarity 2006)',v:{e:200,am:60,i:90,t:30,dn:460,cx:3000,dd:0,k:3000,dv:0}},
-      {n:'Crisis que libera NOF (tipo Ofipro)',v:{e:145,am:140,i:145,t:25,dn:-400,cx:20,dd:-300,k:0,dv:0}}
-    ],st);
+    const st=controls($('sf-ctrl'),defs,draw);
+    $('sf-fix').onclick=()=>{base={...cur};draw(cur);};
+    $('sf-reset').onclick=()=>{st._set(base);};
+    // Los ejemplos fijan también la base, para que las variaciones empiecen en cero
+    [{n:'Empresa madura',v:{e:1000,dn:50,cx:200,dd:-200,k:0,dv:300}},
+     {n:'Crecimiento rápido (tipo Columba)',v:{e:600,dn:700,cx:100,dd:300,k:0,dv:0}},
+     {n:'Gran inversión (tipo Clarity 2006)',v:{e:200,dn:460,cx:3000,dd:0,k:3000,dv:0}},
+     {n:'Crisis que libera NOF (tipo Ofipro)',v:{e:150,dn:-400,cx:20,dd:-300,k:0,dv:0}}
+    ].forEach(p=>{const b=document.createElement('button');b.className='btn ghost';b.textContent=p.n;
+      b.onclick=()=>{base={...p.v};st._set(p.v);};$('sf-presets').appendChild(b);});
   }
 })();
