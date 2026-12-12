@@ -290,21 +290,31 @@
       });
       $('sf-table').innerHTML=h;
       $('sf-sup').innerHTML='<b>Se calculan solos:</b> amortización = '+SUP.amBase+' del inmovilizado actual + inversión ÷ '+SUP.vida+' años = <b>'+nf(r.am)+'</b> · intereses = '+SUP.r+' % sobre la deuda media ('+nf(SUP.deuda0)+' actual'+(s.dd>0?' + la mitad de la nueva':'')+') = <b>'+nf(r.intereses)+'</b> · impuestos '+SUP.t+' %. Beneficio neto resultante: <b>'+nf(Math.round(r.bn)+0)+'</b>.'+(r.ebit<0?'<br><b>EBIT negativo:</b> el impuesto sale a favor (ahorro fiscal), por eso suma.':'');
-      // Gráfica: los 4 flujos, base (contorno) y ahora (relleno)
+      // Gráfica: los 4 flujos, base (gris) y ahora (color), lado a lado
       const F=[['FGO',r.fgo,rb.fgo],['FCL',r.fcl,rb.fcl],['FCD',r.fcd,rb.fcd],['FCCapital',r.fcc,rb.fcc]];
-      const svg=$('sf-chart'),W=420,H=360,top=34,bot=306,vals=F.flatMap(f=>[f[1],f[2]]).concat(0);
-      const mx=Math.max(...vals),mn=Math.min(...vals),sc=(bot-top)/((mx-mn)||1),y=v=>top+(mx-v)*sc;
-      const gw=(W-20)/4,bw=gw*0.62;let g='<line x1="10" x2="'+(W-10)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#9fb0c3"/>';
-      const cx=i=>10+gw*i+gw/2;
-      g+='<polyline fill="none" stroke="#0f2a4a" stroke-width="2" stroke-dasharray="5 4" points="'+F.map((f,i)=>cx(i)+','+y(f[1])).join(' ')+'"/>';
-      F.forEach((f,i)=>{const x=cx(i)-bw/2,v=f[1],b=f[2];
-        g+='<rect x="'+x+'" y="'+Math.min(y(b),y(0))+'" width="'+bw+'" height="'+Math.max(Math.abs(y(b)-y(0)),1)+'" rx="5" fill="none" stroke="#9fb0c3" stroke-width="2" stroke-dasharray="4 3"/>';
-        g+='<rect x="'+(x+6)+'" y="'+Math.min(y(v),y(0))+'" width="'+(bw-12)+'" height="'+Math.max(Math.abs(y(v)-y(0)),1)+'" rx="4" fill="'+(v>=0?C.ok:C.bad)+'" opacity=".9"/>';
-        g+='<circle cx="'+cx(i)+'" cy="'+y(v)+'" r="4" fill="#0f2a4a"/>';
-        g+='<text x="'+cx(i)+'" y="'+(v>=0?y(v)-9:y(v)+18)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2a4a">'+nf(Math.round(v)+0)+'</text>';
-        g+='<text x="'+cx(i)+'" y="'+(H-26)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2a4a">'+f[0]+'</text>';
-        const d=Math.round(v)-Math.round(b);g+='<text x="'+cx(i)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11.5" fill="'+(d>0?C.ok:d<0?C.bad:'#5d6b7a')+'">'+(d?sg(d):'=')+'</text>';});
-      g+='<text x="'+(W/2)+'" y="14" text-anchor="middle" font-size="11" fill="#5d6b7a">relleno = ahora · contorno discontinuo = base</text>';
+      const svg=$('sf-chart'),W=460,H=380,yT=62,yB=286,vals=F.flatMap(f=>[f[1],f[2]]).concat(0);
+      const mx=Math.max(...vals),mn=Math.min(...vals),sc=(yB-yT)/((mx-mn)||1),y=v=>yT+(mx-v)*sc;
+      const gw=(W-20)/4,bw=34,gap=16,cx=i=>10+gw*i+gw/2,xb=i=>cx(i)-gap/2-bw,xn=i=>cx(i)+gap/2;
+      const lab=(x,v,col,bold)=>'<text x="'+x+'" y="'+(v>=0?y(v)-6:y(v)+15)+'" text-anchor="middle" font-size="11.5" font-weight="'+(bold?700:400)+'" fill="'+col+'" stroke="#fff" stroke-width="3.5" paint-order="stroke">'+nf(Math.round(v)+0)+'</text>';
+      let g='';
+      // leyenda
+      g+='<rect x="'+(W/2-120)+'" y="8" width="12" height="12" rx="2" fill="#c9d3de"/><text x="'+(W/2-103)+'" y="18" font-size="11.5" fill="#5d6b7a">Base</text>';
+      g+='<rect x="'+(W/2-50)+'" y="8" width="12" height="12" rx="2" fill="'+C.ok+'"/><rect x="'+(W/2-36)+'" y="8" width="12" height="12" rx="2" fill="'+C.bad+'"/><text x="'+(W/2-19)+'" y="18" font-size="11.5" fill="#1c2733">Ahora (+ verde / − rojo)</text>';
+      // eje cero
+      g+='<line x1="10" x2="'+(W-10)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#9fb0c3"/>';
+      // barras
+      F.forEach((f,i)=>{const v=f[1],b=f[2];
+        g+='<rect x="'+xb(i)+'" y="'+Math.min(y(b),y(0))+'" width="'+bw+'" height="'+Math.max(Math.abs(y(b)-y(0)),1)+'" rx="4" fill="#c9d3de"/>';
+        g+='<rect x="'+xn(i)+'" y="'+Math.min(y(v),y(0))+'" width="'+bw+'" height="'+Math.max(Math.abs(y(v)-y(0)),1)+'" rx="4" fill="'+(v>=0?C.ok:C.bad)+'"/>';});
+      // líneas de evolución entre flujos
+      g+='<polyline fill="none" stroke="#9fb0c3" stroke-width="1.8" stroke-dasharray="5 4" points="'+F.map((f,i)=>(xb(i)+bw/2)+','+y(f[2])).join(' ')+'"/>';
+      g+='<polyline fill="none" stroke="#0f2a4a" stroke-width="2" points="'+F.map((f,i)=>(xn(i)+bw/2)+','+y(f[1])).join(' ')+'"/>';
+      F.forEach((f,i)=>{const v=f[1],b=f[2],d=Math.round(v)-Math.round(b);
+        g+='<circle cx="'+(xb(i)+bw/2)+'" cy="'+y(b)+'" r="3" fill="#9fb0c3"/><circle cx="'+(xn(i)+bw/2)+'" cy="'+y(v)+'" r="3.5" fill="#0f2a4a"/>';
+        g+=lab(xb(i)+bw/2,b,'#5d6b7a',false)+lab(xn(i)+bw/2,v,'#0f2a4a',true);
+        g+='<text x="'+cx(i)+'" y="'+(H-50)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2a4a">'+f[0]+'</text>';
+        g+='<text x="'+cx(i)+'" y="'+(H-32)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="'+(d>0?C.ok:d<0?C.bad:'#5d6b7a')+'">'+(d?'Var. '+sg(d):'sin cambio')+'</text>';});
+      g+='<text x="'+(W/2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="10.5" fill="#5d6b7a">Línea gris: evolución de la base · línea azul: evolución ahora</text>';
       svg.innerHTML=g;
       // Lectura en palabras
       const t=[];
