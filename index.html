@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finanzas Operativas · Repaso PYMEX 2026</title>
+<meta name="description" content="Material de repaso de Finanzas Operativas (PYMEX Sevilla 2026) preparado por el tutor José Antonio Sola: conceptos, esquemas, simuladores y tests de entrenamiento.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f2a4a'/><text x='32' y='42' font-size='28' text-anchor='middle' fill='%23c9a14a' font-family='Arial' font-weight='700'>€</text></svg>">
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#inicio"><span class="logo">€</span><span><b>Finanzas Operativas</b><small>Repaso · PYMEX 2026</small></span></a>
+  <nav class="nav" id="nav">
+    <a href="#inicio">Inicio y plan de estudio</a>
+    <div class="grp">Módulo 0 · Fundamentos</div>
+    <a href="#m0">Cuenta de resultados, balance y caja</a>
+    <div class="grp">Módulo 1 · El método</div>
+    <a href="#m1">Los 5 pasos · Síntomas y déficit</a>
+    <a href="#m1-nof" class="sub">NOF, FM y recursos negociados</a>
+    <a href="#m1-causas" class="sub">Causas: ¿por qué falta dinero?</a>
+    <a href="#m1-plan" class="sub">Plan de acción</a>
+    <a href="#m1-prev" class="sub">Previsiones y crecimiento</a>
+    <div class="grp">Módulo 2 · Situaciones típicas</div>
+    <a href="#m2-columba">Crecimiento · Proyecto Columba</a>
+    <a href="#m2-fresatrice">Crisis cíclica · Fresatrice</a>
+    <a href="#m2-carrefour">FM negativo · Carrefour</a>
+    <a href="#m2-ferrer">Estacional y multinegocio · M. Ferrer</a>
+    <div class="grp">Módulo 3 · Clientes</div>
+    <a href="#m3-ofipro">Inversión en clientes · Ofipro</a>
+    <div class="grp">Módulo 4 · Financiación</div>
+    <a href="#m4-banco">El banco · Envases de Levante</a>
+    <a href="#m4-clarity">Deuda vs capital · Clarity</a>
+    <a href="#m4-flujos">Flujos de caja para decidir</a>
+    <div class="grp">Módulo 5 · Síntesis</div>
+    <a href="#m5">Ideas clave del curso</a>
+    <a href="#formulas">Chuleta de fórmulas</a>
+    <a href="#glosario">Glosario</a>
+    <div class="grp">Entrenamiento</div>
+    <a href="#tests">Tests por módulo</a>
+    <a href="#simulacros">Simulacros de examen (15 min)</a>
+    <a href="#formularios">Formularios Google</a>
+  </nav>
+  <div class="side-foot">Material de repaso preparado por el tutor <b>José Antonio Sola</b>.<br>No sustituye al material oficial del curso.</div>
+</aside>
+
+<div class="main">
+<div class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button><span class="crumb" id="crumb">Inicio</span><span class="prog" id="prog"></span></div>
+<div class="content">
+<!-- ===================== INICIO ===================== -->
+<section class="page" id="inicio" data-title="Inicio">
+  <div class="hero">
+    <span class="tag">Examen tipo test · 14 de diciembre · 15 minutos</span>
+    <h1>Finanzas Operativas: todo el curso en un solo sitio</h1>
+    <p>Conceptos, esquemas, simuladores y tests para repasar las finanzas del día a día de una empresa. La idea central del curso: <b>el objetivo de las finanzas operativas es poder pagar</b>, y entender los números para decidir mejor.</p>
+    <div class="author">Material de repaso preparado por el tutor <b>José Antonio Sola</b> para los participantes de PYMEX Sevilla 2026.</div>
+  </div>
+
+  <h2>Mapa del curso</h2>
+  <div class="grid g3">
+    <a class="tile" href="#m0"><span class="n">MÓDULO 0</span><h4>Fundamentos</h4><p>Cuenta de resultados, balance y por qué beneficio ≠ caja.</p></a>
+    <a class="tile" href="#m1"><span class="n">MÓDULO 1</span><h4>El método en 5 pasos</h4><p>Síntomas → déficit → causas → plan → previsiones. Modelo NOF–FM.</p></a>
+    <a class="tile" href="#m2-columba"><span class="n">MÓDULO 2</span><h4>Situaciones típicas</h4><p>Crecimiento, crisis cíclica, FM negativo, estacionalidad y multinegocio.</p></a>
+    <a class="tile" href="#m3-ofipro"><span class="n">MÓDULO 3</span><h4>Clientes</h4><p>La inversión en cuentas a cobrar: conceder, limitar y seguir.</p></a>
+    <a class="tile" href="#m4-banco"><span class="n">MÓDULO 4</span><h4>Financiación</h4><p>Cómo mira el banco, deuda frente a capital y flujos de caja.</p></a>
+    <a class="tile" href="#m5"><span class="n">MÓDULO 5</span><h4>Síntesis</h4><p>Ideas clave, chuleta de fórmulas y glosario.</p></a>
+  </div>
+
+  <h2>Las sesiones y sus casos</h2>
+  <table>
+    <tr><th>Fecha</th><th>Caso</th><th>Tema</th><th>Papel que asumimos</th></tr>
+    <tr><td>7 sep</td><td><a href="#m2-columba">Proyecto Columba (Emergya)</a></td><td>Crecimiento y su financiación</td><td>Consejo de administración</td></tr>
+    <tr><td>5 oct</td><td><a href="#m2-fresatrice">Fresatrice Bertone Group</a></td><td>Empresa cíclica en crisis</td><td>El banco</td></tr>
+    <tr><td>13 oct</td><td><a href="#m2-carrefour">Carrefour, S.A.</a></td><td>Fondo de maniobra negativo</td><td>Alta dirección</td></tr>
+    <tr><td>19 oct</td><td><a href="#m2-ferrer">Muebles Ferrer</a></td><td>Estacionalidad y varios negocios</td><td>Asesor externo</td></tr>
+    <tr><td>3 nov</td><td><a href="#m3-ofipro">Distribuidora Ofipro</a></td><td>Gestión del riesgo de clientes</td><td>Director general</td></tr>
+    <tr><td>9 nov</td><td><a href="#m4-banco">Envases de Levante (A y B)</a></td><td>Financiación bancaria</td><td>Comité de riesgos</td></tr>
+    <tr><td>23 nov</td><td><a href="#m4-clarity">Clarity (Quimitex)</a></td><td>Deuda vs capital · caja para decidir</td><td>Inversor</td></tr>
+    <tr><td>30 nov</td><td><a href="#m5">Conferencia de cierre</a></td><td>Reflexión integradora</td><td>—</td></tr>
+  </table>
+
+  <h2>Plan de estudio exprés (2 días)</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Día 1 · Entender</h3>
+      <ul class="clean">
+        <li>Módulo 0 y 1 completos (≈2 h). Juega con el <a href="#m1-nof">simulador NOF–FM</a> hasta que puedas predecir qué pasa.</li>
+        <li>Haz los <a href="#tests">tests de los módulos 0 y 1</a>.</li>
+        <li>Lee las fichas de los 4 casos del módulo 2 (≈1 h).</li>
+      </ul></div>
+    <div class="card"><h3>Día 2 · Practicar</h3>
+      <ul class="clean">
+        <li>Módulos 3 y 4 (≈1,5 h) y la <a href="#formulas">chuleta de fórmulas</a>.</li>
+        <li>Tests de los módulos 2, 3 y 4.</li>
+        <li>Los <a href="#simulacros">3 simulacros cronometrados</a>: 15 preguntas en 15 minutos.</li>
+      </ul></div>
+  </div>
+  <div class="key"><b>Consejo para el examen:</b> 15 minutos dan para <b>un minuto por pregunta</b>. Contesta primero las conceptuales, deja para el final las de cálculo, y en los cálculos estima antes de operar (¿la respuesta tiene que salir mayor o menor?). Ten a mano calculadora y la chuleta.</div>
+</section>
+
+<!-- ===================== MÓDULO 0 ===================== -->
+<section class="page" id="m0" data-title="Módulo 0 · Fundamentos">
+  <span class="badge-mod">MÓDULO 0</span>
+  <h1>Fundamentos: leer los números de la empresa</h1>
+  <p>Tres preguntas que volverán una y otra vez: <b>¿la empresa gana dinero? ¿dónde tiene metido el dinero? ¿de dónde ha salido ese dinero?</b> Para contestarlas usamos la cuenta de resultados y el balance. Las finanzas no son solo números: detrás de los clientes hay una política comercial, detrás de las existencias hay decisiones de compras y producción, y detrás de la deuda una decisión de financiación.</p>
+
+  <h2>1. ¿Ganamos dinero? La cuenta de resultados</h2>
+  <p>No basta con mirar la última línea. La pregunta directiva es <b>cómo</b> gana dinero la empresa: de cada 100 € vendidos, cuánto queda en cada escalón.</p>
+  <div class="flow">
+    <div class="box">Ventas</div><div class="arrow">−</div>
+    <div class="box">CMV<small>consumos</small></div><div class="arrow">=</div>
+    <div class="box gold">Margen bruto</div><div class="arrow">−</div>
+    <div class="box">Gastos operativos<small>personal, comerciales, generales</small></div><div class="arrow">=</div>
+    <div class="box gold">EBITDA</div>
+  </div>
+  <div class="flow">
+    <div class="box gold">EBITDA</div><div class="arrow">−</div>
+    <div class="box">Amortizaciones</div><div class="arrow">=</div>
+    <div class="box gold">EBIT<small>BAII · Rdo. explotación</small></div><div class="arrow">−</div>
+    <div class="box">Gastos financieros</div><div class="arrow">−</div>
+    <div class="box">Impuestos</div><div class="arrow">=</div>
+    <div class="box gold">Beneficio neto</div>
+  </div>
+  <div class="tip"><b>Los euros cuentan una historia; los porcentajes, otra.</b> Si las ventas pasan de 10.000 a 15.000 y el margen bruto de 3.000 a 3.600, el margen en euros sube… pero en % cae del 30 % al 24 %. Siempre calcula cada escalón <b>sobre ventas</b>.</div>
+  <div class="grid g2">
+    <div class="card"><h4>EBITDA no es beneficio</h4><p>Mide lo que produce el funcionamiento ordinario del negocio antes de amortizaciones, intereses e impuestos. Una empresa con buen margen bruto pero mal EBITDA tiene un problema entre ambos: su <b>estructura</b> (gastos para funcionar).</p></div>
+    <div class="card"><h4>Tu primer diagnóstico</h4><p>Al terminar de leer una cuenta de resultados debes poder contestar: <b>¿es rentable la empresa?</b> y <b>¿cómo genera el beneficio?</b> (¿precio, margen, volumen, eficiencia?).</p></div>
+  </div>
+
+  <h2>2. ¿Dónde está el dinero? El balance</h2>
+  <p>El balance es una <b>foto</b> en un momento dado. Mirado financieramente: el activo dice <b>dónde</b> está colocado el dinero (usos) y el pasivo + patrimonio neto dicen <b>quién</b> lo ha puesto (orígenes).</p>
+  <div class="grid g2">
+    <div class="card"><h4>ACTIVO = usos del dinero</h4>
+      <ul class="clean"><li><b>No corriente / inmovilizado:</b> naves, máquinas, instalaciones (largo plazo).</li>
+      <li><b>Corriente / circulante:</b> existencias, clientes, tesorería (se convierte en caja dentro del ciclo).</li></ul></div>
+    <div class="card"><h4>PASIVO + PN = orígenes</h4>
+      <ul class="clean"><li><b>Patrimonio neto:</b> capital + beneficios retenidos (los propietarios).</li>
+      <li><b>Pasivo no corriente:</b> deuda a largo.</li>
+      <li><b>Pasivo corriente:</b> proveedores (<i>recursos espontáneos</i>) y deuda bancaria a corto (<i>recursos negociados</i>).</li></ul></div>
+  </div>
+  <div class="formula">ACTIVO <span class="c">=</span> PATRIMONIO NETO <span class="c">+</span> PASIVO   →  el mismo dinero mirado desde dos lados</div>
+  <div class="key"><b>No todo el pasivo corriente es igual.</b> Deber a un proveedor forma parte del funcionamiento ordinario (recurso espontáneo, sin coste explícito). Tener una póliza con el banco es una decisión de financiación (recurso negociado). Esta distinción es la base del modelo NOF–FM.</div>
+
+  <h3>Los cuatro verbos: aplicar y generar fondos</h3>
+  <table>
+    <tr><th>Si…</th><th>Aumenta</th><th>Disminuye</th></tr>
+    <tr><td><b>ACTIVO</b> (clientes, existencias, máquinas, caja)</td><td><span class="pill bad">APLICA fondos</span> invertimos</td><td><span class="pill ok">GENERA fondos</span> desinvertimos</td></tr>
+    <tr><td><b>PASIVO o PN</b> (proveedores, deuda, capital)</td><td><span class="pill ok">GENERA fondos</span> nos financiamos</td><td><span class="pill bad">APLICA fondos</span> devolvemos</td></tr>
+  </table>
+
+  <div class="card" id="juego-fondos">
+    <h4>Mini-juego: ¿genera o aplica fondos?</h4>
+    <p>Pulsa la respuesta en cada operación.</p>
+    <div id="gf-list"></div>
+    <p class="score" id="gf-score"></p>
+  </div>
+
+  <h2>3. Si hemos ganado dinero… ¿dónde está?</h2>
+  <p>Beneficio y caja <b>no son lo mismo</b>. Vendo 100.000 € con un coste de 70.000 € y el cliente me paga a 90 días: tengo 30.000 € de beneficio, pero no tengo los 100.000 € en el banco: tengo un <b>cliente</b>. El dinero no ha desaparecido; está en el balance.</p>
+  <div class="formula">Variación de caja <span class="c">=</span> Beneficio <span class="c">+</span> Amortizaciones <span class="c">−</span> ↑Clientes <span class="c">−</span> ↑Existencias <span class="c">+</span> ↑Proveedores <span class="c">−</span> Inversiones <span class="c">+</span> ↑Deuda <span class="c">−</span> Dividendos</div>
+
+  <div class="sim" id="sim-caja">
+    <div class="sim-h"><b>Simulador · ¿Dónde está el beneficio?</b><span class="pill">interactivo</span></div>
+    <div class="sim-b">
+      <div class="ctrl" id="sc-ctrl"></div>
+      <div><div class="kpis" id="sc-kpis"></div><svg class="chart" id="sc-chart" viewBox="0 0 640 300"></svg><div id="sc-verdict"></div></div>
+    </div>
+  </div>
+
+  <div class="card"><h4>Ejercicio: empresas Sol y Luna</h4>
+    <p>Ambas ganan 500.000 €. Sol: clientes +400.000, existencias +300.000, proveedores +100.000. Luna: clientes −100.000, existencias −100.000, proveedores +100.000.</p>
+    <details><summary>Ver solución</summary><div class="in">
+      <p><b>Sol:</b> 500 − 400 − 300 + 100 = <b>−100.000 €</b> de caja: gana dinero pero necesita financiación.<br><b>Luna:</b> 500 + 100 + 100 + 100 = <b>+800.000 €</b> de caja.<br>Mismo beneficio, situaciones financieras opuestas. <b>¿Puede una empresa rentable quedarse sin dinero? Sí</b>: si vende sin cobrar, acumula existencias, invierte, devuelve deuda, reparte dividendos… o si su crecimiento consume más dinero del que genera.</p>
+    </div></details>
+  </div>
+  <div class="tip">Al revés también ocurre: un año malo puede aumentar la caja temporalmente si se cobra a clientes antiguos, se reducen existencias, se vende un activo, se pide un préstamo o entra capital. <b>La caja sola no dice si el negocio va bien; el beneficio solo no dice si podremos pagar.</b></div>
+  <div class="nextprev"><a class="btn ghost" href="#inicio">← Inicio</a><a class="btn" href="#m1">Módulo 1: el método →</a></div>
+</section>
+<!-- ===================== MÓDULO 1 · MÉTODO ===================== -->
+<section class="page" id="m1" data-title="Módulo 1 · El método en 5 pasos">
+  <span class="badge-mod">MÓDULO 1</span>
+  <h1>El método de análisis financiero en 5 pasos</h1>
+  <p>Es la sistemática que hemos aplicado en <b>todos</b> los casos. Pulsa en cada paso:</p>
+  <div class="steps" id="steps">
+    <div class="step" data-s="0"><div class="num">1</div><b>Síntomas</b><small>¿Hay un problema?</small></div>
+    <div class="step" data-s="1"><div class="num">2</div><b>Cuantificación</b><small>¿Cuánto falta?</small></div>
+    <div class="step" data-s="2"><div class="num">3</div><b>Causas</b><small>¿Por qué falta?</small></div>
+    <div class="step" data-s="3"><div class="num">4</div><b>Plan de acción</b><small>¿Qué hacemos?</small></div>
+    <div class="step" data-s="4"><div class="num">5</div><b>Previsiones</b><small>¿Qué pasará?</small></div>
+  </div>
+  <div class="step-detail" id="step-detail"></div>
+  <div class="key"><b>Paso 0: conocer el negocio.</b> Antes de los números: ¿qué vende?, ¿a quién?, ¿por qué le compran?, ¿quiénes son los protagonistas (accionistas, directivos)? Los mismos números significan cosas distintas en un hipermercado, en un fabricante cíclico o en una tienda de muebles.</div>
+
+  <h2>Paso 1 · Síntomas: ¿tenemos un problema financiero?</h2>
+  <p>Cuando falta liquidez se nota en tres sitios. Hay que comparar lo <b>real</b> con lo <b>normal o pactado</b>:</p>
+  <div class="grid g3">
+    <div class="card"><h4>🏦 1. Disminuye la caja</h4><p><b>Caja real &lt; caja necesaria</b> para funcionar (nóminas, pequeños pagos, desfases, imprevistos). No hay cifra universal: depende del negocio.</p></div>
+    <div class="card"><h4>📦 2. Pagamos peor a proveedores</h4><p><b>Proveedores reales &gt; proveedores pactados</b>. Si acordamos 60 días y pagamos a 90, los 30 días extra son <b>financiación forzada</b>, no estable.</p></div>
+    <div class="card"><h4>💳 3. Abusamos del banco</h4><p>Pólizas al límite, excedidos, retrasos en cuotas. Los financiadores van <b>forzados</b> o al tope.</p></div>
+  </div>
+  <div class="warn"><b>Negociar no es incumplir.</b> Una empresa que negocia formalmente pasar de 60 a 90 días y otra que no tiene dinero y paga a 90 tienen el mismo saldo de proveedores, pero no están en la misma situación: para la segunda, 30 de esos días son un síntoma de déficit.</div>
+
+  <h2>Paso 2 · Cuantificación: ¿cuánto dinero falta?</h2>
+  <p>Truco del curso: <b>piensa con quién está incumpliendo la empresa</b>. El déficit es lo que necesitaríamos para volver a una situación normal:</p>
+  <div class="formula">Déficit ≈ (Caja necesaria − Caja real) <span class="c">+</span> Proveedores forzados <span class="c">+</span> Exceso sobre límites bancarios</div>
+  <div class="card"><h4>Ejemplo resuelto</h4>
+    <p>Compras anuales 3.600.000 € (año de 360 días) → compra diaria = <b>10.000 €</b>. Plazo pactado 60 días → proveedores normales = 10.000 × 60 = <b>600.000 €</b>. En balance hay <b>900.000 €</b> → proveedores forzados = <b>300.000 €</b>. Necesita 100.000 € de caja y tiene 35.000 € → faltan <b>65.000 €</b>.</p>
+    <p><b>Déficit ≈ 300.000 + 65.000 = 365.000 €.</b></p>
+  </div>
+  <div class="tip">Más adelante lo calcularemos con el modelo: <b>Déficit = (NOF − FM) − recursos negociados disponibles</b>. Ambas vías deben dar resultados parecidos.</div>
+
+  <h2>Las tres razones por las que falta dinero</h2>
+  <div class="root">¿Por qué le falta dinero a la empresa?</div>
+  <div class="tree">
+    <div class="br"><h4>1. Gana menos</h4><ul><li>Caen las ventas o el margen</li><li>Suben los gastos de estructura</li><li>Pérdidas → bajan los fondos propios → <b>baja el FM</b></li></ul></div>
+    <div class="br"><h4>2. Gestiona peor</h4><ul><li>Cobra más tarde</li><li>Más días de existencias</li><li>Paga antes (o pierde plazo de proveedores)</li><li>→ <b>suben las NOF</b> sobre ventas</li></ul></div>
+    <div class="br"><h4>3. Estructura insuficiente</h4><ul><li>Inversiones financiadas a corto</li><li>Devolución de deuda a largo, dividendos</li><li>Crecer sin recursos permanentes</li><li>→ <b>FM insuficiente</b> para las NOF</li></ul></div>
+  </div>
+  <div class="nextprev"><a class="btn ghost" href="#m0">← Módulo 0</a><a class="btn" href="#m1-nof">NOF, FM y recursos negociados →</a></div>
+</section>
+
+<!-- ===================== NOF / FM ===================== -->
+<section class="page" id="m1-nof" data-title="Módulo 1 · NOF, FM y recursos negociados">
+  <span class="badge-mod">MÓDULO 1</span>
+  <h1>El corazón del análisis: NOF, FM y recursos negociados</h1>
+  <h2>NOF · Necesidades Operativas de Fondos</h2>
+  <p>Entre que compramos y cobramos, hay dinero metido en el negocio: primero en <b>existencias</b>, luego en <b>clientes</b> y finalmente vuelve a <b>caja</b>. Los <b>proveedores</b> nos ayudan a financiar ese recorrido.</p>
+  <div class="flow">
+    <div class="box">💶 Caja</div><div class="arrow">→</div><div class="box">📦 Existencias<small>compramos y almacenamos</small></div><div class="arrow">→</div><div class="box">🧾 Clientes<small>vendemos a plazo</small></div><div class="arrow">→</div><div class="box">💶 Caja<small>cobramos</small></div>
+  </div>
+  <div class="formula">NOF <span class="c">=</span> Caja operativa <span class="c">+</span> Clientes <span class="c">+</span> Existencias <span class="c">−</span> Proveedores <span class="c">−</span> Otros acreedores operativos</div>
+  <div class="key"><b>Las NOF son financieras en su consecuencia, pero operativas en su origen.</b> Las deciden Ventas (plazo de cobro), Compras/Producción/Logística (existencias), Compras (plazo de pago) y la Dirección (nivel de servicio). Representan la inversión neta necesaria para que las operaciones funcionen <b>en las condiciones actuales</b>; no son una pérdida ni una deuda.</div>
+  <div class="grid g2">
+    <div class="card"><h4>NOF contables vs NOF "necesarias"</h4><p>Las <b>contables</b> usan los saldos del balance tal cual. Las <b>necesarias o normativas</b> usan la caja operativa mínima y los proveedores <b>pactados</b> (sin los forzados). Con las necesarias aparece el déficit real.</p></div>
+    <div class="card"><h4>¿Qué mueve las NOF?</h4><ul class="clean"><li>Dar 30 días más a clientes → <b>suben</b></li><li>Reducir existencias con las mismas ventas → <b>bajan</b></li><li>Pagar a 60 en vez de 30 (pactado) → <b>bajan</b></li><li>Crecer con las mismas políticas → <b>suben</b></li><li>Un cliente nos paga una deuda vencida → <b>bajan</b></li></ul></div>
+  </div>
+
+  <h2>FM · Fondo de Maniobra</h2>
+  <p>¿Quién financia las NOF? Primero los <b>recursos permanentes</b> (fondos propios + deuda a largo), una vez financiado lo permanente (el inmovilizado). Lo que sobra es el fondo de maniobra.</p>
+  <div class="formula">FM <span class="c">=</span> Fondos propios <span class="c">+</span> Deuda a largo <span class="c">−</span> Activo no corriente   ( ≡ Activo corriente − Pasivo corriente )</div>
+  <div class="grid g2">
+    <div class="card"><h4>Sube el FM si…</h4><ul class="clean"><li>Hay beneficio retenido (y amortizaciones)</li><li>Ampliación de capital</li><li>Nueva deuda a largo</li><li>Venta de inmovilizado</li></ul></div>
+    <div class="card"><h4>Baja el FM si…</h4><ul class="clean"><li>Pérdidas</li><li>Dividendos</li><li>Devolución de deuda a largo</li><li>Inversiones en inmovilizado pagadas con recursos propios</li></ul></div>
+  </div>
+
+  <h2>Recursos negociados y déficit</h2>
+  <div class="formula">Recursos negociados necesarios (NRN) <span class="c">=</span> NOF <span class="c">−</span> FM</div>
+  <div class="formula">Déficit (o excedente) <span class="c">=</span> NRN <span class="c">−</span> Recursos negociados disponibles (pólizas, descuento, deuda a corto)</div>
+  <div class="tip"><b>Comprobación muy útil:</b> si NOF − FM &lt; 0, la empresa tiene <b>excedente</b> de tesorería. Si NOF − FM &gt; 0, necesita financiarlo a corto. El problema aparece cuando lo que necesita supera lo que tiene negociado: entonces "tira" de proveedores, deja bajar la caja o se excede con el banco (¡los síntomas del paso 1!).</div>
+
+  <div class="sim" id="sim-nof">
+    <div class="sim-h"><b>Simulador · Balance corto NOF – FM – Déficit</b><span class="pill">interactivo</span></div>
+    <div class="sim-b">
+      <div class="ctrl"><div class="presets" id="sn-presets"></div><div id="sn-ctrl"></div></div>
+      <div><div class="kpis" id="sn-kpis"></div><svg class="chart" id="sn-chart" viewBox="0 0 640 330"></svg><div id="sn-verdict"></div></div>
+    </div>
+  </div>
+  <div class="tip">Prueba el preset <b>"Hipermercado"</b>: cobra al contado, rota rápido las existencias y paga a 90 días → <b>NOF negativas</b>: el negocio <i>genera</i> financiación (caso Carrefour). Y el preset <b>"Fabricante cíclico"</b>: muchos días de existencias y de cobro → NOF enormes (caso Fresatrice).</div>
+  <div class="nextprev"><a class="btn ghost" href="#m1">← El método</a><a class="btn" href="#m1-causas">Causas →</a></div>
+</section>
+
+<!-- ===================== CAUSAS ===================== -->
+<section class="page" id="m1-causas" data-title="Módulo 1 · Causas">
+  <span class="badge-mod">MÓDULO 1</span>
+  <h1>Paso 3 · Buscar las causas</h1>
+  <p>Una misma necesidad de dinero puede tener causas completamente distintas, y por tanto soluciones distintas. <b>Antes de pedir más dinero al banco, pregunta: ¿por qué?</b> Si no llegamos a la causa última, resolvemos síntomas.</p>
+  <table>
+    <tr><th>Empresa</th><th>Situación</th><th>Dónde buscar</th></tr>
+    <tr><td>A</td><td>Ventas estables, tres años perdiendo dinero</td><td><span class="pill info">Rentabilidad</span></td></tr>
+    <tr><td>B</td><td>Rentable, pero los clientes pasan de 45 a 100 días</td><td><span class="pill warn">Operaciones (NOF)</span></td></tr>
+    <tr><td>C</td><td>Rentable y bien gestionada, compra una nave pagando con sus recursos</td><td><span class="pill bad">Estructura (FM)</span></td></tr>
+  </table>
+
+  <h2>1 · Rentabilidad: ¿gana suficiente?</h2>
+  <p>Analiza la cuenta de resultados en % sobre ventas. Dos empresas con el mismo EBITDA pueden llegar por caminos distintos: una deja poco margen en cada venta, otra necesita demasiados gastos para funcionar. <b>Las pérdidas también se financian</b>: reducen los fondos propios y con ellos el FM.</p>
+  <div class="card"><b>Ejemplo:</b> FP 1.000 + DLP 500 − Inmovilizado 1.200 → FM = 300. Pierde 200 → FP = 800 → FM = <b>100</b>. Las pérdidas han consumido 200 de financiación permanente.</div>
+
+  <h2>2 · Operaciones: convierte euros en días</h2>
+  <p>Los saldos en euros crecen con las ventas; los <b>días</b> permiten comparar años y detectar si gestionamos peor.</p>
+  <div class="formula">Días de cobro = Clientes / (Ventas / 365)     Días de existencias = Existencias / (Consumo / 365)     Días de pago = Proveedores / (Compras / 365)</div>
+  <div class="warn"><b>Cuidado con el IVA:</b> clientes y proveedores del balance llevan IVA y las ventas/compras de la cuenta de resultados no. Para comparar bien: Clientes / 1,21 (o el tipo del caso: 1,16 / 1,18). Y si los datos son de 8 meses, usa ventas de 8 meses y 240 días.<br><b>Compras</b> = Consumos + Existencias finales − Existencias iniciales.</div>
+  <div class="sim" id="sim-dias">
+    <div class="sim-h"><b>Calculadora · Días ↔ euros: ¿cuánto dinero libero?</b><span class="pill">interactivo</span></div>
+    <div class="sim-b"><div class="ctrl" id="sd-ctrl"></div><div><div class="kpis" id="sd-kpis"></div><div id="sd-verdict"></div></div></div>
+  </div>
+  <div class="card"><b>Para cuantificar el impacto de una causa:</b> (días actuales − días normales) × venta (o compra) diaria. Ej.: ventas 3.600.000 €, cobro de 60 a 90 días → 30 × 10.000 = <b>300.000 €</b> más metidos en clientes.</div>
+
+  <h2>3 · Estructura financiera: ¿suficientes recursos permanentes?</h2>
+  <p>Aunque la empresa gane dinero y gestione bien, puede faltar dinero si ha invertido en inmovilizado sin recursos permanentes, ha devuelto deuda a largo, ha repartido dividendos o ha crecido sin que el FM acompañe.</p>
+  <div class="key"><b>Cuidado con buscar una única causa.</b> Lo habitual es una combinación (en Ferrer: caída de ventas + margen + existencias + fábrica que no se cerró a tiempo). Ordénalas y <b>cuantifica el impacto de cada una</b>. Y una causa muy frecuente: <b>crecer sin prever cuánto dinero necesitará ese crecimiento</b>.</div>
+  <div class="nextprev"><a class="btn ghost" href="#m1-nof">← NOF y FM</a><a class="btn" href="#m1-plan">Plan de acción →</a></div>
+</section>
+
+<!-- ===================== PLAN ===================== -->
+<section class="page" id="m1-plan" data-title="Módulo 1 · Plan de acción">
+  <span class="badge-mod">MÓDULO 1</span>
+  <h1>Paso 4 · Del diagnóstico a la acción</h1>
+  <p>La pregunta no es "¿cómo conseguimos dinero?" sino <b>"¿qué cambiamos para corregir la causa sin deteriorar el negocio?"</b>. Una medida puede mejorar los números y empeorar el negocio.</p>
+  <table>
+    <tr><th>Medida</th><th>Palanca principal</th><th>Efecto</th><th>Ojo con…</th></tr>
+    <tr><td>Subir precios</td><td>Rentabilidad</td><td>↑ margen → ↑ FM</td><td>Volumen, competencia</td></tr>
+    <tr><td>Reducir gastos operativos</td><td>Rentabilidad</td><td>↑ EBITDA → ↑ FM</td><td>Capacidad comercial</td></tr>
+    <tr><td>Cobrar antes</td><td>Operaciones</td><td>↓ Clientes → ↓ NOF</td><td>Descuento pronto pago (coste)</td></tr>
+    <tr><td>Reducir existencias</td><td>Operaciones</td><td>↓ NOF</td><td>Roturas de stock, servicio</td></tr>
+    <tr><td>Más plazo pactado a proveedores</td><td>Operaciones</td><td>↓ NOF</td><td>Precio, relación (no es retrasarse)</td></tr>
+    <tr><td>Ampliar capital</td><td>Estructura</td><td>↑ FM</td><td>Dilución, control</td></tr>
+    <tr><td>Deuda a largo plazo</td><td>Estructura</td><td>↑ FM</td><td>Capacidad de devolución</td></tr>
+    <tr><td>Retener beneficio (no dividendos)</td><td>Estructura</td><td>↑ FM</td><td>Accionistas</td></tr>
+    <tr><td>Póliza / deuda a corto</td><td>Recursos negociados</td><td>Cubre NOF − FM</td><td>No corrige la causa</td></tr>
+  </table>
+  <div class="key"><b>La mejor NOF no es la más pequeña posible</b>, sino la que permite ejecutar bien el modelo de negocio sin inmovilizar más dinero del necesario. Dejar el almacén vacío provoca roturas, retrasos, pérdida de clientes y compras urgentes más caras.</div>
+  <h3>Deuda a corto vs deuda a largo</h3>
+  <p>Regla de coherencia: <b>lo permanente se financia con recursos permanentes</b>. La parte estable de las NOF (la que crece con el negocio) es permanente y debería estar cubierta por el FM; la deuda a corto, para la parte estacional o puntual. Financiar una inversión o un crecimiento estructural con pólizas a corto genera tensiones recurrentes.</p>
+  <h3>Efectos cruzados y seguimiento</h3>
+  <ul class="clean">
+    <li>Reducir existencias un 40 % puede hundir ventas; eliminar el crédito a clientes puede expulsarlos; "retrasar" pagos a proveedores no es una medida, es un síntoma.</li>
+    <li>Cada medida debe tener <b>responsable, objetivo, plazo y seguimiento</b> (mensual) y su efecto cuantificado sobre NOF y FM.</li>
+    <li>Ante las dificultades, <b>actuar rápido</b>: cuanto antes, menos duras las medidas (lección de Muebles Ferrer).</li>
+  </ul>
+  <div class="nextprev"><a class="btn ghost" href="#m1-causas">← Causas</a><a class="btn" href="#m1-prev">Previsiones →</a></div>
+</section>
+
+<!-- ===================== PREVISIONES ===================== -->
+<section class="page" id="m1-prev" data-title="Módulo 1 · Previsiones">
+  <span class="badge-mod">MÓDULO 1</span>
+  <h1>Paso 5 · Mirar hacia delante: previsiones y sensibilidad</h1>
+  <p><b>Prever no es adivinar</b>: es responder "si ocurre lo que suponemos, ¿qué consecuencias financieras tendrá?". El análisis financiero no termina hasta que no hay previsiones. Y la pregunta olvidada: no solo ¿cuánto beneficio tendremos?, sino <b>¿cuánto dinero necesitaremos?</b></p>
+  <div class="key"><b>Crecer tiene consecuencias financieras.</b> Si las ventas crecen un 25 %, antes de celebrarlo pregunta qué margen tendrá ese crecimiento y cuánto dinero hará falta para financiarlo: más clientes, más existencias (parcialmente compensado por más proveedores) → <b>más NOF</b>.</div>
+  <h2>El camino corto</h2>
+  <div class="steps">
+    <div class="step on"><div class="num">1</div><b>Prever ventas</b></div>
+    <div class="step on"><div class="num">2</div><b>NOF = Ventas × NOF/Ventas</b></div>
+    <div class="step on"><div class="num">3</div><b>Estimar FM</b><small>+Bº retenido +deuda LP −inversiones −devoluciones</small></div>
+    <div class="step on"><div class="num">4</div><b>NOF − FM</b></div>
+    <div class="step on"><div class="num">5</div><b>Comparar con límites</b></div>
+  </div>
+  <div class="card"><h4>Ejemplo</h4><p>Ventas 5.000.000 €, NOF 1.000.000 € → NOF/Ventas = <b>20 %</b>. Si las ventas crecen un 20 % (6.000.000 €) con las mismas políticas, NOF = 1.200.000 € → <b>200.000 € adicionales</b> solo para sostener el crecimiento. No es que gestionemos peor: es el precio de crecer.</p></div>
+  <div class="warn"><b>Cuidado:</b> el atajo NOF/Ventas supone que se mantienen las políticas de cobro, existencias y pago. Y el FM también se mueve: el beneficio retenido lo aumenta, pero inversiones, dividendos y devoluciones de deuda lo reducen.</div>
+
+  <div class="sim" id="sim-crec">
+    <div class="sim-h"><b>Simulador · ¿Puedo crecer? Crecer sin cambiar vs crecer mejor</b><span class="pill">interactivo</span></div>
+    <div class="sim-b">
+      <div class="ctrl"><div class="presets" id="sg-presets"></div><div id="sg-ctrl"></div></div>
+      <div><div class="kpis" id="sg-kpis"></div><svg class="chart" id="sg-chart" viewBox="0 0 640 300"></svg><div id="sg-verdict"></div></div>
+    </div>
+  </div>
+
+  <h2>Escenarios y sensibilidad</h2>
+  <p>Construye al menos tres escenarios (pesimista, base, optimista) y pregunta qué variables mueven más el resultado. Las que <b>merecen sensibilidad</b>: ventas, margen bruto, días de cobro, días de existencias, días de pago e inversiones. En Columba y Clarity el Excel permitía "ajustar ventas" y "ajustar margen" para ver si el plan aguantaba.</p>
+  <div class="tip"><b>La previsión sirve para actuar antes.</b> El empresario que prevé negocia la financiación antes de necesitarla (en buenas condiciones); el que no prevé la pide con urgencia, cuando ya hay síntomas.</div>
+  <div class="card"><h4>Reto ALBOR (cuadernillo): crecer un 20 %</h4>
+    <p>Crecer sin cambiar (cobro 75 d, existencias 100 d, inversión pagada con recursos actuales): NOF 1.832, FM 150 → necesita <b>1.682</b> frente a un límite de 1.200 → <span class="pill bad">no viable</span>.<br>Crecer mejor (cobro 60 d, existencias 80 d, inversión con deuda LP): NOF 1.310, FM 400 → necesita <b>910</b> → <span class="pill ok">viable, margen de 290</span>.<br><b>Venden lo mismo y no necesitan el mismo dinero.</b> Decisión: aceptar el contrato condicionado a mejorar cobro y existencias y a financiar la inversión a largo.</p></div>
+  <div class="nextprev"><a class="btn ghost" href="#m1-plan">← Plan de acción</a><a class="btn" href="#m2-columba">Módulo 2: situaciones típicas →</a></div>
+</section>
+<!-- ===================== MÓDULO 2 · COLUMBA ===================== -->
+<section class="page" id="m2-columba" data-title="Módulo 2 · Proyecto Columba">
+  <span class="badge-mod">MÓDULO 2 · Sesión 7 sep</span>
+  <div class="case-head"><h1>Crecimiento y su financiación · El Proyecto Columba</h1><span class="pill info">Crecimiento</span></div>
+  <p><b>La empresa:</b> Emergya, empresa de servicios informáticos basados en <b>software libre</b>. Su "producto" son horas de proyecto: casi no tiene existencias y su gran partida de activo son las <b>cuentas a cobrar</b>. En 2011 presenta al Consejo el <b>Proyecto Columba</b>, un plan de expansión que multiplica las ventas.</p>
+  <div class="facts">
+    <div class="fact"><small>Ventas 2010 → 2015 (prev.)</small><b>2,5 M€ → 12,3 M€</b></div>
+    <div class="fact"><small>Clientes 2010</small><b>1,28 M€ ≈ 187 días de venta</b></div>
+    <div class="fact"><small>NOF 2011 → 2015 (prev.)</small><b>2,3 M€ → 6,8 M€</b></div>
+    <div class="fact"><small>Beneficio/ventas 2010</small><b>≈ 4,7 %</b></div>
+  </div>
+  <h3>Preguntas clave de la sesión</h3>
+  <ol><li>¿Cómo es el negocio y cómo gana dinero? (margen bruto ≈ ventas − personal de proyectos − subcontratación)</li><li>¿Gestiona bien? → <b>plazo de cobro muy largo</b>: las NOF son, sobre todo, clientes.</li><li>¿Cómo cambia la situación financiera con Columba? ¿Cuánto dinero hace falta y cuándo?</li><li>¿Qué variables son críticas? Escenarios y sensibilidad (ventas, margen, días de cobro).</li></ol>
+  <h3>Lo que hay que llevarse</h3>
+  <div class="key"><b>El crecimiento consume caja.</b> Con NOF/ventas elevado (en torno al 50–65 % en algunos años), cada euro adicional de ventas exige ~0,5 € de financiación. Aunque el beneficio previsto crece mucho, en los primeros años del plan la empresa necesita financiación adicional (en el modelo previsional aparece la línea <b>"necesidad de financiación"</b>, que llega a ~1,7 M€ en 2013), y solo cuando los beneficios acumulados engordan el FM la necesidad desaparece.</div>
+  <ul class="clean">
+    <li><b>Herramienta:</b> balance previsional que cuadra con una partida de ajuste: si el activo supera al pasivo aparece "necesidad de financiación"; si no, "exceso de tesorería".</li>
+    <li>La clave del plan no es solo vender más, sino <b>cobrar antes</b>: cada día de cobro sobre 12 M€ de ventas son ~33.000 € de NOF.</li>
+    <li>Proyectos de expansión → siempre <b>escenarios</b>: ¿y si las ventas son un 20 % menores? ¿y si el margen baja?</li>
+  </ul>
+  <div class="nextprev"><a class="btn ghost" href="#m1-prev">← Previsiones</a><a class="btn" href="#m2-fresatrice">Fresatrice →</a></div>
+</section>
+
+<!-- ===================== FRESATRICE ===================== -->
+<section class="page" id="m2-fresatrice" data-title="Módulo 2 · Fresatrice">
+  <span class="badge-mod">MÓDULO 2 · Sesión 5 oct</span>
+  <div class="case-head"><h1>Empresa cíclica en crisis · Fresatrice Bertone Group</h1><span class="pill bad">Crisis</span><span class="pill info">Papel: el banco</span></div>
+  <p><b>La empresa:</b> fabricante italiano de fresadoras de tamaño medio (200.000–500.000 € por máquina), ~50 M€ de ventas, 70 % exportación. Sector <b>muy cíclico</b> (el cliente solo invierte cuando la cartera de pedidos es enorme), ciclo de producción largo y personalizado: los componentes son el 70 % del coste y la máquina solo se factura cuando el cliente la <b>acepta</b> en su fábrica. Los <b>anticipos de clientes</b> son una fuente importante de financiación.</p>
+  <div class="facts">
+    <div class="fact"><small>2019</small><b>Préstamo de 5 M€ a 5 años</b> (1 M€/año) para crecer, fábrica en China y dividendo</div>
+    <div class="fact"><small>2020 (covid)</small><b>Pedidos de 5–6 M€/mes a 1–2 M€/mes</b></div>
+    <div class="fact"><small>Petición al banco</small><b>Ampliar a 7 años con 2 de carencia</b></div>
+    <div class="fact"><small>Síntoma</small><b>No pueden devolver el millón de diciembre 2020</b></div>
+  </div>
+  <h3>Diagnóstico (previsto vs real 2020)</h3>
+  <table>
+    <tr><th>Indicador</th><th class="num">Previsto 2020</th><th class="num">Real 2020</th><th>Lectura</th></tr>
+    <tr><td>NOF (M€)</td><td class="num">13,5</td><td class="num">18,8</td><td>+5 M€ más de lo previsto</td></tr>
+    <tr><td>FM (M€)</td><td class="num">14,4</td><td class="num">14,6</td><td>Se mantiene (menos beneficio compensado con deuda LP no devuelta)</td></tr>
+    <tr><td>Caja (+) / Crédito (−)</td><td class="num">+0,8</td><td class="num">−4,2</td><td>Aparece la necesidad</td></tr>
+    <tr><td>Días de cobro</td><td class="num">79</td><td class="num">95</td><td>Se cobra peor</td></tr>
+    <tr><td>Días de existencias</td><td class="num">106</td><td class="num">121</td><td>Se acumula stock</td></tr>
+    <tr><td>Días de pago</td><td class="num">82</td><td class="num">65</td><td>Menos proveedores (menos compras)</td></tr>
+    <tr><td>NOF / Ventas</td><td class="num">23 %</td><td class="num">34 %</td><td>Las NOF no bajan con las ventas</td></tr>
+  </table>
+  <p>Vendieron menos de lo previsto (≈55,6 M€ frente a 60 M€) y con <b>menor margen</b>: el resultado se quedó en torno a la mitad. Y además las NOF crecieron: más clientes (pese a vender menos), más existencias, <b>menos anticipos</b> y menos proveedores. <b>Todo empuja las NOF hacia arriba.</b></p>
+  <h3>Reflexiones sobre las crisis</h3>
+  <div class="grid g2">
+    <div class="card"><ul class="clean"><li><b>Margen:</b> en crisis suele bajar, y puede ser la principal fuente de pérdidas, más que la caída de ventas.</li><li><b>Cobro:</b> el primer síntoma suele ser que se cobra peor, antes incluso de vender menos.</li></ul></div>
+    <div class="card"><ul class="clean"><li><b>Existencias:</b> las fábricas acumulan componentes para no parar.</li><li><b>FM:</b> crece menos de lo esperado por los menores resultados.</li><li><b>Solo se sobrevive si se ajustan las NOF y se reducen costes rápidamente.</b></li></ul></div>
+  </div>
+  <div class="key"><b>Desde el banco:</b> el sector cíclico (alto riesgo operativo) no admite mucha deuda. Para decidir si aplazar, el banco hace sus propias previsiones (2021: ventas 25 M€, margen 28 %, opex 8,6 M€ y NOF al 35 % de ventas; 2022: recuperación a 35–40 M€, margen 29 %, opex 6,6 M€ y NOF al 25 %) y comprueba si el ajuste de NOF libera caja suficiente para pagar. Preguntas: ¿fue acertado prestar en 2019? (sí, con la información de entonces), ¿es creíble el plan?, ¿qué pasa si la recuperación se retrasa?</div>
+  <div class="nextprev"><a class="btn ghost" href="#m2-columba">← Columba</a><a class="btn" href="#m2-carrefour">Carrefour →</a></div>
+</section>
+
+<!-- ===================== CARREFOUR ===================== -->
+<section class="page" id="m2-carrefour" data-title="Módulo 2 · Carrefour">
+  <span class="badge-mod">MÓDULO 2 · Sesión 13 oct</span>
+  <div class="case-head"><h1>Fondo de maniobra negativo · Carrefour, S.A. (1965–1971)</h1><span class="pill ok">NOF negativas</span></div>
+  <p><b>La empresa:</b> inventor del <b>hipermercado</b> (1963): autoservicio, enorme surtido de alimentación y no alimentación, precios rebajados, aparcamiento. Ventas creciendo más de un 50 % anual. En 1972 la dirección debe decidir <b>cuánto y cómo crecer, y cómo financiarlo</b>.</p>
+  <div class="facts">
+    <div class="fact"><small>Margen bruto 1971</small><b>15,5 %</b> (vende más barato)</div>
+    <div class="fact"><small>Beneficio neto / ventas</small><b>2,3 %</b></div>
+    <div class="fact"><small>ROE 1971</small><b>≈ 39 %</b></div>
+    <div class="fact"><small>NOF 1971</small><b>−58 M FF (−3 % ventas)</b></div>
+    <div class="fact"><small>FM 1971</small><b>−59 M FF</b></div>
+    <div class="fact"><small>Activo / Recursos propios</small><b>≈ 5,6 veces</b></div>
+  </div>
+  <h3>¿Cómo gana tanto vendiendo con poco margen?</h3>
+  <div class="flow">
+    <div class="box">Precios bajos</div><div class="arrow">→</div><div class="box gold">VENDER MUCHO<small>alta rotación</small></div><div class="arrow">→</div><div class="box">Comprar mucho</div><div class="arrow">→</div><div class="box">Buenos precios y plazos de proveedores</div><div class="arrow">→</div><div class="box gold">Financiación gratis<small>NOF negativas</small></div>
+  </div>
+  <p>Cobra al contado, las existencias rotan en pocas semanas (≈24 días de coste) y paga a proveedores a ~50–60 días. Resultado: <b>los proveedores financian las existencias… y además parte del inmovilizado</b>. Rentabilidad = margen pequeño × <b>alta rotación</b> × <b>apalancamiento</b> (sin forzar a proveedores).</p>
+  <div class="key"><b>Lo realmente importante no es que el FM sea negativo, sino que las NOF son negativas: "las NOF financian".</b> La relación NOF/ventas va al revés: cuanto más vende, más financiación genera. Un FM negativo con NOF negativas no implica problema; un FM negativo con NOF positivas, sí.</div>
+  <h3>Puntos débiles y riesgos</h3>
+  <ul class="clean">
+    <li>Depende del <b>crecimiento continuo</b>: si las ventas se estancan o caen, las NOF negativas se reducen y la empresa tiene que devolver financiación (necesita caja justo cuando peor va).</li>
+    <li>Relación con proveedores: si se fuerza el plazo, el modelo se resiente.</li>
+    <li>Cómo paliarlo: no gastar en activos fijos toda la financiación de proveedores, reforzar recursos propios / deuda a largo, mantener liquidez.</li>
+  </ul>
+  <div class="tip">Ojo con la ratio de "liquidez" (activo corriente / pasivo corriente &lt; 1): en Carrefour es &lt; 1 todos los años y no es un problema. <b>Las ratios hay que interpretarlas según el negocio.</b></div>
+  <div class="nextprev"><a class="btn ghost" href="#m2-fresatrice">← Fresatrice</a><a class="btn" href="#m2-ferrer">Muebles Ferrer →</a></div>
+</section>
+
+<!-- ===================== FERRER ===================== -->
+<section class="page" id="m2-ferrer" data-title="Módulo 2 · Muebles Ferrer">
+  <span class="badge-mod">MÓDULO 2 · Sesión 19 oct</span>
+  <div class="case-head"><h1>Estacionalidad y varias líneas de negocio · Muebles Ferrer</h1><span class="pill warn">Multinegocio</span><span class="pill info">Papel: asesor</span></div>
+  <p><b>La empresa:</b> grupo familiar valenciano del mueble (los hermanos Ferrer y su asesor externo, noviembre de 2008). Varias sociedades y negocios con características financieras muy distintas: una fábrica (que tardaron en cerrar), las tiendas <b>Muebles Paterna</b>, <b>Hogar XXI</b> (el gran negocio, que vende cobrando <b>anticipos</b> al cliente) y <b>Supermobel</b> (que abrió una segunda tienda en 2008), más una sociedad patrimonial. Ventas estacionales. En 2007 facturó ~15 M€ con ~0,5 M€ de beneficio y excesos de tesorería; en 2008 llega la crisis.</p>
+  <div class="facts">
+    <div class="fact"><small>Pedidos ene–ago 2008</small><b>−20 % vs 2007</b></div>
+    <div class="fact"><small>NOF consolidadas (ago 07 → ago 08)</small><b>−617 → +306 mil €</b></div>
+    <div class="fact"><small>FM (ago 07 → ago 08)</small><b>+89 → −1.336 mil €</b></div>
+    <div class="fact"><small>Excedente → déficit</small><b>+985 → −340 mil €</b></div>
+    <div class="fact"><small>Proveedores forzados ago 08</small><b>340 mil €</b></div>
+    <div class="fact"><small>Deuda bancaria</small><b>0,8 → 2,0 M€</b></div>
+  </div>
+  <h3>¿Por qué preocuparse si hay 437.000 € en caja?</h3>
+  <p>Porque hay que mirar <b>con quién se está incumpliendo</b>: los proveedores van forzados (340.000 €) y la deuda bancaria se ha disparado. La caja contable engaña.</p>
+  <div class="key"><b>¡Las NOF han dejado de ser negativas!</b> Antes, los anticipos de clientes financiaban el negocio (NOF negativas, como Carrefour). Al caer las ventas caen los anticipos, las NOF pasan a pedir financiación, y además el FM se ha vuelto negativo (pérdidas, inversiones en tiendas y fábrica). Doble golpe.</div>
+  <h3>Técnicas del caso</h3>
+  <ul class="clean">
+    <li><b>Análisis por línea de negocio</b>: cuenta de resultados y NOF de cada tienda. Consolidado, Supermobel pierde dinero (gastos comerciales ~48 % de ventas) y los márgenes caen.</li>
+    <li><b>Déficit = NRN − RN</b>: (NOF − FM) − deuda bancaria a corto disponible.</li>
+    <li><b>Proveedores pactados vs forzados</b>, y días calculados sobre 8 meses (240 días) quitando el IVA.</li>
+    <li><b>NOF "sin exposición"</b>: el mueble de exposición es casi inmovilizado; separarlo aclara el análisis.</li>
+    <li><b>Coste del pronto pago</b>: un 2,5 % de descuento por pagar 45 días antes equivale a ≈ <b>22,8 % TAE</b> (ver <a href="#m3-ofipro">simulador</a>).</li>
+  </ul>
+  <h3>Reflexiones del caso</h3>
+  <div class="grid g2">
+    <div class="card"><ul class="clean"><li>Conocer cada negocio es clave: cuidado con mirar solo los números consolidados.</li><li>Con datos no fiables se puede hacer un análisis: mejor eso que esperar y no decidir.</li><li>No pasar por alto las alarmas (más deuda, menos tesorería).</li><li>Llegar a la causa última, o resolveremos síntomas.</li></ul></div>
+    <div class="card"><ul class="clean"><li><b>Cuidado con las NOF negativas</b>: generan caja que tapa problemas operativos; si se gasta, faltará cuando caigan las ventas.</li><li>Actuar rápido: cuanto antes, menos duras las medidas.</li><li>"Soltar lastre" es duro: hace falta un responsable claro y preparado para decidir.</li><li>El asesoramiento externo ayuda en crisis.</li></ul></div>
+  </div>
+  <div class="nextprev"><a class="btn ghost" href="#m2-carrefour">← Carrefour</a><a class="btn" href="#m3-ofipro">Módulo 3: clientes →</a></div>
+</section>
+<!-- ===================== MÓDULO 3 · OFIPRO ===================== -->
+<section class="page" id="m3-ofipro" data-title="Módulo 3 · Ofipro">
+  <span class="badge-mod">MÓDULO 3 · Sesión 3 nov</span>
+  <div class="case-head"><h1>La inversión en clientes · Distribuidora Ofipro</h1><span class="pill warn">Cuentas a cobrar</span></div>
+  <p><b>La empresa:</b> distribuidora de material de oficina. En mayo de 2013 su director general lee el <b>informe comercial</b> (tipo Informa/axesor) que un amigo, director financiero de un proveedor clave, le ha enviado: le sorprende lo mucho que se puede saber de su empresa… y lo mal que sale en él. Ventas cayendo, márgenes bajando, impagados creciendo.</p>
+  <table>
+    <tr><th>Ofipro (miles €)</th><th class="num">2009</th><th class="num">2010</th><th class="num">2011</th><th class="num">2012</th></tr>
+    <tr><td>Ventas</td><td class="num">3.500</td><td class="num">3.115</td><td class="num">2.866</td><td class="num">2.522</td></tr>
+    <tr><td>Margen bruto / ventas</td><td class="num">45 %</td><td class="num">43 %</td><td class="num">41,5 %</td><td class="num">38 %</td></tr>
+    <tr><td>Fallidos / ventas</td><td class="num">0,5 %</td><td class="num">1 %</td><td class="num">2,5 %</td><td class="num">3,5 %</td></tr>
+    <tr><td>EBITDA / ventas</td><td class="num">18,4 %</td><td class="num">16 %</td><td class="num">12,7 %</td><td class="num">5,8 %</td></tr>
+    <tr><td>Días de cobro</td><td class="num">116</td><td class="num">124</td><td class="num">127</td><td class="num">141</td></tr>
+    <tr><td>Días de existencias</td><td class="num">139</td><td class="num">155</td><td class="num">179</td><td class="num">202</td></tr>
+    <tr><td>Deuda bancaria / EBITDA</td><td class="num">3,4</td><td class="num">4,0</td><td class="num">5,5</td><td class="num">14,3</td></tr>
+    <tr><td>Resultado neto</td><td class="num">320</td><td class="num">201</td><td class="num">75</td><td class="num">−114</td></tr>
+  </table>
+  <p><b>Lectura:</b> gana menos (margen y fallidos), gestiona peor (cobro y existencias) y la deuda se vuelve insostenible respecto al EBITDA. Las tres causas a la vez.</p>
+
+  <h2>Tratar a los clientes como una inversión</h2>
+  <div class="steps">
+    <div class="step on"><div class="num">1</div><b>Decidir</b><small>¿le vendo a crédito?</small></div>
+    <div class="step on"><div class="num">2</div><b>Limitar</b><small>¿cuánto riesgo le doy?</small></div>
+    <div class="step on"><div class="num">3</div><b>Cuidar</b><small>seguimiento y cobro</small></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h4>¿Merece crédito un cliente?</h4><p>Pesan: la <b>experiencia previa</b> con él, su <b>información financiera</b> (informes comerciales, cuentas, RAI/ASNEF, CIRBE si es posible), los <b>propietarios</b> y el <b>sector</b>. Cada empresa decide cuál pesa más; un scoring ponderado ayuda a ser consistente.</p></div>
+    <div class="card"><h4>¿Cómo cobrar mejor?</h4><ul class="clean"><li>Seguimiento de clientes: que se cumpla el procedimiento.</li><li>Descuento por pronto pago (¡ojo a su coste!).</li><li>Elegir clientes y fijar límites.</li><li>Seguro de crédito (aseguradora).</li><li>Medio de cobro que no deje la iniciativa al cliente (domiciliación, confirming, pagaré con vencimiento…).</li></ul></div>
+  </div>
+  <div class="key"><b>El proceso de venta acaba con el cobro.</b> No separar Venta → Concesión de crédito → Cobro: separar facilita eludir responsabilidades. Involucrar a comerciales, financieros y contables. Un buen servicio es el mejor sistema anti-impagos: <b>retrasar el pago es la forma más habitual de quejarse</b> de un mal servicio.</div>
+  <div class="warn"><b>Por qué falla el seguimiento</b> (es la fase que más insatisfacción causa, aunque solo requiere rigor): la periodicidad de revisión no se cumple; no hay responsable o es alguien que no conoce al cliente; no se toman las decisiones previstas ante incidencias (dejar de vender); se decide pero no se ejecuta (no se avisa al vendedor); se acumulan incidencias y excepciones.</div>
+
+  <div class="sim" id="sim-limite">
+    <div class="sim-h"><b>Simulador · Límite de crédito: ¿cuánto tardo en recuperar un impago?</b><span class="pill">interactivo</span></div>
+    <div class="sim-b"><div class="ctrl" id="sl-ctrl"></div><div><div class="kpis" id="sl-kpis"></div><div id="sl-verdict"></div></div></div>
+  </div>
+  <p>La pérdida real de un impago <b>no es la venta entera, sino el coste</b> de lo entregado (mercancía, logística, comercial, financiero). Y para recuperarla hay que vender a ese mismo cliente (o a otros) durante meses: pérdida potencial ÷ margen de contribución anual del cliente.</p>
+
+  <div class="sim" id="sim-pp">
+    <div class="sim-h"><b>Simulador · Coste del descuento por pronto pago (TAE)</b><span class="pill">interactivo</span></div>
+    <div class="sim-b"><div class="ctrl" id="sp-ctrl"></div><div><div class="kpis" id="sp-kpis"></div><div id="sp-verdict"></div></div></div>
+  </div>
+  <div class="formula">Coste período = d / (1 − d)      TAE = (1 + d/(1−d))^(365/días adelantados) − 1</div>
+
+  <div class="sim" id="sim-score">
+    <div class="sim-h"><b>Herramienta · Scoring de clientes (ponderación del caso)</b><span class="pill">interactivo</span></div>
+    <div class="sim-b"><div class="ctrl" id="ss-ctrl"></div><div><div class="kpis" id="ss-kpis"></div><div id="ss-verdict"></div></div></div>
+  </div>
+  <h3>¿Seguir con la aseguradora de crédito?</h3>
+  <p>A favor: transfiere parte del riesgo, aporta información y disciplina (límites por cliente), facilita financiación. En contra: coste de la prima, franquicias, no cubre clientes "no clasificados". Decisión: comparar el coste con los fallidos evitados (en Ofipro los fallidos ya son el 3,5 % de las ventas).</p>
+  <h3>Previsión con medidas (ventas 2013 −10 %)</h3>
+  <p>En la sesión se proyectaron las medidas: reducir 40 días el cobro y 50 días las existencias, pagar a 90 días, aplicar pronto pago a parte de las ventas y bajar fallidos. Resultado: las NOF caen de ~1,36 M€ a ~0,96 M€ y se liberan ~0,4 M€ para reducir deuda, aunque el resultado sigue siendo negativo: <b>las medidas de circulante dan caja, pero no arreglan la rentabilidad</b>.</p>
+  <div class="nextprev"><a class="btn ghost" href="#m2-ferrer">← Muebles Ferrer</a><a class="btn" href="#m4-banco">Módulo 4: el banco →</a></div>
+</section>
+
+<!-- ===================== MÓDULO 4 · BANCO ===================== -->
+<section class="page" id="m4-banco" data-title="Módulo 4 · Envases de Levante">
+  <span class="badge-mod">MÓDULO 4 · Sesión 9 nov</span>
+  <div class="case-head"><h1>Financiación bancaria · Envases de Levante (A y B)</h1><span class="pill info">Papel: comité de riesgos</span></div>
+  <p><b>La situación:</b> febrero de 2010. El comité regional de riesgos del Banco Ahorro (directora de riesgos, analista y director de sucursal) estudia la solicitud de financiación de Edel, S.L., fabricante de envases de poliestireno expandido (EPS). Era cliente con cuenta abierta pero <b>sin movimientos significativos ni operaciones</b>. Pide dinero para <b>maquinaria</b> (bloquera y línea de corte) para entrar en un nuevo segmento: EPS para obra civil. En el caso (B) llegan tarde el informe de solvencia y los datos de 2009.</p>
+  <div class="facts">
+    <div class="fact"><small>Ventas 2007 → 2008</small><b>6,5 → 4,7 M€ (−26 %)</b></div>
+    <div class="fact"><small>Fondos generados 2008</small><b>256 mil € (Bº + amort.)</b></div>
+    <div class="fact"><small>EBITDA / intereses 2008</small><b>3,3×</b> (antes 11–14×)</div>
+    <div class="fact"><small>EBIT / intereses 2008</small><b>1,04×</b></div>
+    <div class="fact"><small>FM 2007 → 2008</small><b>−1.220 → +53 mil €</b> (ampliación de capital + deuda LP)</div>
+    <div class="fact"><small>Acreedores LP sin explicar</small><b>697 mil €</b></div>
+  </div>
+  <h2>Cómo analiza el comité de riesgos</h2>
+  <div class="grid g2">
+    <div class="card"><h4>1. Antecedentes e historia</h4><ul class="clean"><li><b>Negocio:</b> ¿a qué se dedica?, líneas, ventaja competitiva, clientes (¿dependencia de uno solo?), perspectivas.</li><li><b>Accionistas:</b> ¿implicados?, ¿pueden aportar?, ¿lo han hecho?, ¿han cumplido? Al banco le gusta que los socios "crean en su proyecto"… ojo con las aportaciones recurrentes.</li><li><b>Deudas contraídas:</b> balance, <b>CIRBE</b> (deuda agregada), <b>pool bancario</b> (deudas y condiciones por entidad). Partidas sin explicar → anticiparse: <b>transparencia</b>.</li></ul></div>
+    <div class="card"><h4>2. Motivo de la inversión</h4><ul class="clean"><li>¿Para qué quiere el dinero? ¿Conocen ese negocio? ¿Es el momento? ¿Diversifican de verdad?</li><li>El banco no sabe más que la empresa de su negocio.</li><li>Subvención pendiente: se puede <b>pignorar</b>. ¿Préstamo o leasing?</li></ul>
+    <h4>3. Situación financiera actual</h4><ul class="clean"><li>Al banco le preocupa más la <b>generación de caja</b> que el EBITDA.</li><li>¿Gana bastante? Beneficios muy bajos, materia prima ligada al petróleo.</li><li><b>Fondos generados</b> (Bº neto + amortizaciones): ¿cubren el servicio de la deuda? → <b>capacidad de pago</b>.</li></ul></div>
+  </div>
+  <div class="card"><h4>4. Otras cuestiones</h4>
+    <ul class="clean">
+      <li><b>Rating / scoring:</b> cada entidad tiene el suyo; no solo decide si se concede, también afecta al <b>precio</b>.</li>
+      <li>Solo las operaciones relevantes llegan al comité y le dedican poco tiempo: <b>toda la información que se aporte anticipadamente, mejor</b>.</li>
+      <li>Cuidar la relación: cuidar la caja, pagar a tiempo, <b>operatividad/transaccionalidad</b> (usar el banco, no tener una cuenta sin movimiento), <b>diversificar</b> (más de una entidad, más de una persona).</li>
+      <li><b>Garantías:</b> el banco siempre intentará que se aporten; no ofrecerlas si no las piden. <b>El banco quiere que le devuelvan el dinero, no quedarse bienes: la garantía es el plan B.</b></li>
+    </ul></div>
+  <div class="key"><b>La pregunta que hay que contestar:</b> ¿podrá la empresa atender en buenas condiciones la deuda? ¿tendrá dinero para pagar a tiempo? Desde la empresa: ¿cómo plantear la solicitud?, ¿qué números presentar?, ¿a qué entidad y a qué persona dirigirse?</div>
+
+  <div class="sim" id="sim-banco">
+    <div class="sim-h"><b>Simulador · Las ratios que mira el banco (semáforo)</b><span class="pill">interactivo</span></div>
+    <div class="sim-b"><div class="ctrl"><div class="presets" id="sb-presets"></div><div id="sb-ctrl"></div></div><div><div class="kpis" id="sb-kpis"></div><div id="sb-verdict"></div></div></div>
+  </div>
+  <p class="tip">Los umbrales del semáforo son orientativos (cada banco y sector tiene los suyos): deuda/EBITDA &lt; 3 cómodo, 3–5 vigilancia, &gt; 5 tenso; cobertura EBITDA/intereses &gt; 5 cómodo, &lt; 2 tenso.</p>
+  <div class="nextprev"><a class="btn ghost" href="#m3-ofipro">← Ofipro</a><a class="btn" href="#m4-clarity">Clarity →</a></div>
+</section>
+
+<!-- ===================== CLARITY ===================== -->
+<section class="page" id="m4-clarity" data-title="Módulo 4 · Clarity">
+  <span class="badge-mod">MÓDULO 4 · Sesión 23 nov</span>
+  <div class="case-head"><h1>Deuda vs capital · Clarity (Quimitex)</h1><span class="pill info">Papel: inversor</span></div>
+  <p><b>La empresa:</b> Quimitex, empresa familiar de productos químicos para estampación textil (familia Pineda). Su negocio tradicional se está acabando por la deslocalización textil al sudeste asiático y la obsolescencia. Han desarrollado <b>Clarity</b>, un producto mejor (definición, velocidad, sostenibilidad) con estrategia de volumen y precio, y la demanda es <b>10 veces su capacidad</b>. Febrero de 2006: necesitan una <b>planta de 3 M€</b>. El capital riesgo ha dicho que no.</p>
+  <div class="grid g2">
+    <div class="card"><h4>Opción del hijo: capital</h4><p>Entrada de un <b>competidor</b> que aporta el capital: <b>10.000 acciones nuevas a 300 €</b> (3 M€). A ese precio, las 20.000 acciones actuales valen <b>6 M€</b>, y el nuevo socio tendría el <b>33 %</b>.</p></div>
+    <div class="card"><h4>Opción del padre: deuda</h4><p>Pedir el dinero al banco: no quiere nuevos socios (y menos un competidor) ni arriesgar los ahorros familiares. Pero… ya hay deuda: en 2005 la deuda total es ~3,9 M€ con un EBITDA de solo 185 mil € (<b>&gt; 20 veces</b>). Aún no se han recuperado del préstamo anterior.</p></div>
+  </div>
+  <h3>Preguntas clave</h3>
+  <ul class="clean">
+    <li><b>¿Tienen capacidad para más deuda?</b> La deuda anterior condiciona. Con 3 M€ más, la deuda/EBITDA de 2007 sería alta y los primeros años el flujo libre es negativo.</li>
+    <li><b>¿Cómo calcula el nuevo socio su rentabilidad?</b> Por <b>dividendo</b> (p. ej. 5 %: ¿puede pagarlo Quimitex?) o por <b>plusvalía</b> (valor futuro de las acciones: hay que crear valor). <i>Regla: repartir dividendos a los accionistas es muy importante.</i></li>
+    <li><b>¿Por qué quiere entrar un competidor?</b> Acceso a la tecnología/producto, control del mercado, sinergias… ¿aportará valor o se lo llevará?</li>
+    <li><b>¿Por qué no entró el capital riesgo?</b> Riesgo muy alto (negocio en transición, deuda previa, dependencia de un solo producto), dificultad de salida y control familiar.</li>
+    <li>Como prestamista te protegen el contrato, las garantías y la prioridad de cobro; como accionista, el control (consejo, pactos) y el potencial de revalorización.</li>
+  </ul>
+
+  <div class="sim" id="sim-clarity">
+    <div class="sim-h"><b>Simulador · ¿Deuda o capital? Mezcla la financiación de los 3 M€</b><span class="pill">interactivo</span></div>
+    <div class="sim-b"><div class="ctrl" id="sk-ctrl"></div><div><div class="kpis" id="sk-kpis"></div><svg class="chart" id="sk-chart" viewBox="0 0 640 260"></svg><div id="sk-verdict"></div></div></div>
+  </div>
+  <div class="formula">Valor acciones = Precio × Nº acciones      % nuevo socio = Nuevas / (Antiguas + Nuevas)      Valor empresa (EV) = Acciones + Deuda      Múltiplo = EV / EBITDA</div>
+  <div class="nextprev"><a class="btn ghost" href="#m4-banco">← Envases de Levante</a><a class="btn" href="#m4-flujos">Flujos de caja →</a></div>
+</section>
+
+<!-- ===================== FLUJOS ===================== -->
+<section class="page" id="m4-flujos" data-title="Módulo 4 · Flujos de caja">
+  <span class="badge-mod">MÓDULO 4</span>
+  <h1>La caja como criterio para decidir</h1>
+  <p>Beneficio contable ≠ generación de caja. Para evaluar decisiones de negocio, inversiones y alternativas de financiación usamos <b>flujos de caja</b>. Estas son las cuatro "fotos" del dinero que han salido en el curso:</p>
+  <div class="grid g2">
+    <div class="card"><h4>1. Fondos generados (Envases, Carrefour)</h4><div class="formula">FG = Beneficio neto + Amortizaciones</div><p>Lo que "produce" el ejercicio antes de cambios de circulante. El banco lo compara con el servicio de la deuda. Restando dividendos → <b>autofinanciación</b>.</p></div>
+    <div class="card"><h4>2. ¿Genera dinero el negocio? (Ofipro)</h4><div class="formula">EBITDA − ΔNOF − Inversiones − Impuestos s/EBIT</div><p>Después: − devolución de deuda − intereses × (1 − t) − dividendos = <b>variación de caja</b>.</p></div>
+    <div class="card"><h4>3. Flujo de fondos libre (Clarity)</h4><div class="formula">FCF = BAIT × (1 − t) + Amortizaciones − ΔNOF − Inversiones</div><p>El dinero que genera el negocio <b>para todos los financiadores</b> (sin tener en cuenta cómo se financia).</p></div>
+    <div class="card"><h4>4. Flujo del accionista (Clarity)</h4><div class="formula">FFacc = Bº neto + Amort. − ΔNOF − Inversiones + ΔDeuda</div><p>Lo que queda para el <b>accionista</b> después de atender la deuda. Sirve para calcular la TIR del inversor.</p></div>
+  </div>
+  <h2>El estado de flujos / cuadro de financiación</h2>
+  <div class="flow">
+    <div class="box">Fondos generados<small>Bº + amort.</small></div><div class="arrow">−</div><div class="box">Dividendos</div><div class="arrow">=</div><div class="box gold">Autofinanciación</div><div class="arrow">+</div><div class="box">Deuda LP + capital</div><div class="arrow">−</div><div class="box">Inversiones</div><div class="arrow">=</div><div class="box gold">Δ FM</div><div class="arrow">−</div><div class="box">Δ NOF</div><div class="arrow">=</div><div class="box gold">Δ Caja / deuda CP</div>
+  </div>
+  <p>En el <b>cuadro de financiación</b> se comparan los balances de dos años: aumentos de activo y disminuciones de pasivo son <b>aplicaciones</b> (−); disminuciones de activo y aumentos de pasivo son <b>orígenes</b> (+). Siempre suman cero.</p>
+  <div class="card"><h4>Clarity: el flujo libre de los primeros años</h4>
+    <table><tr><th>miles €</th><th class="num">2006</th><th class="num">2007</th><th class="num">2008</th><th class="num">2009</th><th class="num">2010</th></tr>
+    <tr><td>BAIT(1−t) + amort.</td><td class="num">77</td><td class="num">753</td><td class="num">1.004</td><td class="num">1.346</td><td class="num">1.722</td></tr>
+    <tr><td>− Δ NOF</td><td class="num">−458</td><td class="num">−860</td><td class="num">−236</td><td class="num">−565</td><td class="num">−679</td></tr>
+    <tr><td>− Inversiones</td><td class="num">−3.000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+    <tr class="tot"><td>Flujo libre</td><td class="num">−3.381</td><td class="num">−107</td><td class="num">768</td><td class="num">781</td><td class="num">1.043</td></tr></table>
+    <p>Crecer al 20 % anual con NOF ≈ 20 % de ventas consume caja cada año: el proyecto es muy rentable "en beneficio", pero necesita financiación paciente al principio.</p></div>
+  <div class="nextprev"><a class="btn ghost" href="#m4-clarity">← Clarity</a><a class="btn" href="#m5">Módulo 5: síntesis →</a></div>
+</section>
+<!-- ===================== MÓDULO 5 · SÍNTESIS ===================== -->
+<section class="page" id="m5" data-title="Módulo 5 · Síntesis">
+  <span class="badge-mod">MÓDULO 5 · Conferencia de cierre 30 nov</span>
+  <h1>Ideas clave del curso</h1>
+  <div class="key"><b>Las finanzas operativas se centran en las finanzas del día a día. Objetivo: poder pagar.</b> El objetivo último no es hacer bien los cálculos, sino entender mejor la información financiera de nuestra empresa para gestionar mejor y tomar mejores decisiones.</div>
+  <h2>Al terminar deberías ser capaz de…</h2>
+  <div class="grid g3">
+    <div class="tile"><span class="n">1</span><h4>Detectar</h4><p>las señales de falta de liquidez (caja, proveedores, banco).</p></div>
+    <div class="tile"><span class="n">2</span><h4>Calcular</h4><p>el dinero que falta en un momento dado (NOF − FM − RN).</p></div>
+    <div class="tile"><span class="n">3</span><h4>Diagnosticar</h4><p>las causas: gana menos, gestiona peor, estructura insuficiente.</p></div>
+    <div class="tile"><span class="n">4</span><h4>Identificar</h4><p>situaciones típicas: crecimiento, estacionalidad, crisis, FM negativo, multinegocio.</p></div>
+    <div class="tile"><span class="n">5</span><h4>Diseñar</h4><p>un plan de acción que ataque la causa última del déficit.</p></div>
+    <div class="tile"><span class="n">6</span><h4>Seguir</h4><p>el plan con previsiones y control periódico.</p></div>
+  </div>
+  <h2>Mapa mental: un caso, una lección</h2>
+  <table>
+    <tr><th>Caso</th><th>Situación</th><th>La frase para recordar</th></tr>
+    <tr><td>Columba</td><td>Crecimiento</td><td>Crecer consume caja: cada euro de ventas exige NOF/ventas euros de financiación.</td></tr>
+    <tr><td>Fresatrice</td><td>Crisis cíclica</td><td>En crisis cae el margen, se cobra peor y se acumula stock: solo se sobrevive ajustando NOF y costes rápido.</td></tr>
+    <tr><td>Carrefour</td><td>FM negativo</td><td>Lo importante no es el FM negativo sino que las NOF sean negativas: las NOF financian.</td></tr>
+    <tr><td>Muebles Ferrer</td><td>Estacional / multinegocio</td><td>Las NOF negativas tapan problemas; analiza cada negocio y actúa rápido.</td></tr>
+    <tr><td>Ofipro</td><td>Clientes</td><td>El cliente es una inversión: decidir, limitar y seguir. La venta acaba con el cobro.</td></tr>
+    <tr><td>Envases de Levante</td><td>Banco</td><td>El banco quiere que le devuelvan el dinero: capacidad de pago y transparencia; la garantía es el plan B.</td></tr>
+    <tr><td>Clarity</td><td>Deuda vs capital</td><td>La deuda anterior condiciona; el socio busca dividendo o plusvalía; la caja decide.</td></tr>
+  </table>
+  <h2>Errores típicos (que caen en los test)</h2>
+  <ul class="clean">
+    <li>Pensar que beneficio = caja, o que un FM negativo siempre es malo.</li>
+    <li>Confundir proveedores <b>negociados</b> (financiación estable) con <b>forzados</b> (síntoma de déficit).</li>
+    <li>Creer que las NOF son una deuda o una pérdida: son una <b>inversión</b> necesaria para operar.</li>
+    <li>Pensar que si las ventas crecen y se gestiona igual las NOF no cambian (crecen).</li>
+    <li>Resolver con más deuda a corto un problema de rentabilidad o de estructura.</li>
+    <li>Creer que el banco decide por las garantías: decide por la <b>capacidad de devolución</b>.</li>
+    <li>Pensar que reducir NOF siempre es bueno (la mejor NOF no es la mínima).</li>
+    <li>Olvidar el IVA o el número de días/meses al calcular ratios en días.</li>
+  </ul>
+  <div class="nextprev"><a class="btn ghost" href="#m4-flujos">← Flujos de caja</a><a class="btn" href="#formulas">Chuleta de fórmulas →</a></div>
+</section>
+
+<!-- ===================== FÓRMULAS ===================== -->
+<section class="page" id="formulas" data-title="Chuleta de fórmulas">
+  <h1>Chuleta de fórmulas <button class="btn ghost" onclick="window.print()">🖨 Imprimir</button></h1>
+  <table>
+    <tr><th>Concepto</th><th>Fórmula</th><th>Para qué</th></tr>
+    <tr><td><b>Margen bruto</b></td><td class="mono">Ventas − CMV</td><td>Cuánto queda tras el coste de lo vendido</td></tr>
+    <tr><td><b>EBITDA</b></td><td class="mono">Margen bruto − Gastos operativos</td><td>Resultado del negocio ordinario</td></tr>
+    <tr><td><b>EBIT / BAII</b></td><td class="mono">EBITDA − Amortizaciones</td><td>Resultado de explotación</td></tr>
+    <tr><td><b>CMV</b></td><td class="mono">Ex. inicial + Compras − Ex. final</td><td>Coste de lo vendido</td></tr>
+    <tr><td><b>Compras</b></td><td class="mono">Consumos + Ex. final − Ex. inicial</td><td>Para días de pago</td></tr>
+    <tr><td><b>NOF</b></td><td class="mono">Caja op. + Clientes + Existencias − Proveedores − Otros acreedores op.</td><td>Inversión neta en operaciones</td></tr>
+    <tr><td><b>FM</b></td><td class="mono">FP + Deuda LP − Activo no corriente  (= AC − PC)</td><td>Recursos permanentes que financian NOF</td></tr>
+    <tr><td><b>Recursos negociados necesarios</b></td><td class="mono">NOF − FM</td><td>Lo que hay que financiar a corto</td></tr>
+    <tr><td><b>Déficit</b></td><td class="mono">(NOF − FM) − Recursos negociados disponibles</td><td>Lo que falta</td></tr>
+    <tr><td><b>Déficit (vía síntomas)</b></td><td class="mono">Caja que falta + Prov. forzados + Excesos bancarios</td><td>"¿Con quién incumplo?"</td></tr>
+    <tr><td><b>Días de cobro</b></td><td class="mono">Clientes (sin IVA) / Ventas × 365</td><td>Gestión de clientes</td></tr>
+    <tr><td><b>Días de existencias</b></td><td class="mono">Existencias / Consumo (CMV) × 365</td><td>Gestión de stock</td></tr>
+    <tr><td><b>Días de pago</b></td><td class="mono">Proveedores (sin IVA) / Compras × 365</td><td>Financiación de proveedores</td></tr>
+    <tr><td><b>Dinero liberado</b></td><td class="mono">Δ días × (Ventas o Compras / 365)</td><td>Efecto de una medida</td></tr>
+    <tr><td><b>Proveedores pactados</b></td><td class="mono">Compra diaria × días pactados</td><td>Forzados = reales − pactados</td></tr>
+    <tr><td><b>NOF previstas (atajo)</b></td><td class="mono">Ventas previstas × NOF/Ventas</td><td>Previsiones rápidas</td></tr>
+    <tr><td><b>FM previsto</b></td><td class="mono">FM + Bº retenido + Amort. + ΔDeuda LP + ΔCapital − Inversiones</td><td>Previsiones</td></tr>
+    <tr><td><b>Fondos generados</b></td><td class="mono">Bº neto + Amortizaciones</td><td>Capacidad de pago</td></tr>
+    <tr><td><b>Deuda / EBITDA</b></td><td class="mono">Deuda financiera / EBITDA</td><td>Años de EBITDA para devolver</td></tr>
+    <tr><td><b>Cobertura de intereses</b></td><td class="mono">EBITDA (o EBIT) / Gastos financieros</td><td>Holgura para pagar intereses</td></tr>
+    <tr><td><b>ROE</b></td><td class="mono">Bº neto / Fondos propios</td><td>Rentabilidad del accionista</td></tr>
+    <tr><td><b>RAN / RONA</b></td><td class="mono">EBIT × (1 − t) / Activo neto (NOF + ANC)</td><td>Rentabilidad del negocio</td></tr>
+    <tr><td><b>Flujo libre</b></td><td class="mono">BAIT(1−t) + Amort. − ΔNOF − Inversiones</td><td>Caja para todos los financiadores</td></tr>
+    <tr><td><b>Flujo accionista</b></td><td class="mono">Bº + Amort. − ΔNOF − Inversiones + ΔDeuda</td><td>Caja para el accionista</td></tr>
+    <tr><td><b>TAE pronto pago</b></td><td class="mono">(1 + d/(1−d))^(365/días) − 1</td><td>Coste del descuento</td></tr>
+    <tr><td><b>Recuperar un impago</b></td><td class="mono">Pérdida potencial / Margen de contribución anual del cliente</td><td>Límite de crédito</td></tr>
+    <tr><td><b>% nuevo socio</b></td><td class="mono">Acciones nuevas / (antiguas + nuevas)</td><td>Dilución</td></tr>
+    <tr><td><b>Valor empresa</b></td><td class="mono">Valor acciones + Deuda ;  múltiplo = EV / EBITDA</td><td>Valoración</td></tr>
+  </table>
+</section>
+
+<!-- ===================== GLOSARIO ===================== -->
+<section class="page" id="glosario" data-title="Glosario">
+  <h1>Glosario</h1>
+  <input class="search" id="glos-q" placeholder="Buscar término…">
+  <dl class="glos" id="glos-list"></dl>
+</section>
+
+<!-- ===================== TESTS ===================== -->
+<section class="page" id="tests" data-title="Tests por módulo">
+  <h1>Tests por módulo</h1>
+  <p>Elige un módulo. Corrige al final y lee la explicación de cada pregunta. Las marcadas como <span class="pill warn">cálculo</span> requieren operar: ten calculadora a mano.</p>
+  <div class="quiz-bar" id="test-pick"></div>
+  <div id="test-area"></div>
+</section>
+
+<section class="page" id="simulacros" data-title="Simulacros de examen">
+  <h1>Simulacros de examen · 15 preguntas en 15 minutos</h1>
+  <p>Como el examen real: <b>15 minutos</b>. Pulsa "Empezar" y no mires los apuntes. Al acabar el tiempo se corrige solo.</p>
+  <div class="quiz-bar" id="sim-pick"></div>
+  <div id="sim-area"></div>
+</section>
+
+<section class="page" id="formularios" data-title="Formularios Google">
+  <h1>Formularios Google de entrenamiento</h1>
+  <p>Los mismos tests, en formato Google Forms (como el examen). Cada formulario está en modo cuestionario: al enviarlo verás tu nota y la explicación de cada respuesta.</p>
+  <div class="grid g2" id="forms-list"></div>
+  <p class="tip">Si un enlace aún no funciona, es que el tutor todavía no lo ha publicado: usa mientras tanto los <a href="#tests">tests de esta web</a>, que tienen exactamente las mismas preguntas.</p>
+</section>
+
+<div class="footer">Material de repaso preparado por el tutor <b>José Antonio Sola</b> para los participantes de PYMEX Sevilla 2026 (Finanzas Operativas). Elaborado a partir del material del curso; no sustituye a los casos, notas técnicas y sesiones oficiales.</div>
+</div><!-- /content -->
+</div><!-- /main -->
+<script src="assets/preguntas.js"></script>
+<script src="assets/forms.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/sims.js"></script>
+</body>
+</html>

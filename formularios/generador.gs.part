@@ -1,0 +1,51 @@
+
+/* =====================================================================
+   GENERADOR DE FORMULARIOS · Finanzas Operativas (repaso J. A. Sola)
+   Ejecutar la función crearFormularios() UNA sola vez.
+   Crea 8 formularios en modo cuestionario dentro de una carpeta de Drive
+   y escribe en el registro (Ver > Registros) las URL para compartir.
+   ===================================================================== */
+function limpiar_(t){ return String(t).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' '); }
+
+function crearForm_(titulo, descripcion, preguntas, carpeta){
+  var form = FormApp.create(titulo);
+  form.setIsQuiz(true)
+      .setDescription(descripcion)
+      .setShuffleQuestions(true)
+      .setProgressBar(true)
+      .setShowLinkToRespondAgain(true)
+      .setCollectEmail(false)
+      .setConfirmationMessage('¡Enviado! Pulsa "Ver puntuación" para ver tu nota y la explicación de cada pregunta.');
+  preguntas.forEach(function(p, k){
+    var item = form.addMultipleChoiceItem();
+    item.setTitle(limpiar_(p.q) + (p.c ? '  [cálculo]' : ''))
+        .setPoints(1)
+        .setRequired(false);
+    item.setChoices(p.o.map(function(op, i){ return item.createChoice(limpiar_(op), i === p.a); }));
+    item.setFeedbackForCorrect(FormApp.createFeedback().setText('Correcto. ' + limpiar_(p.e)).build());
+    item.setFeedbackForIncorrect(FormApp.createFeedback().setText('Respuesta correcta: ' + limpiar_(p.o[p.a]) + '. ' + limpiar_(p.e)).build());
+  });
+  var file = DriveApp.getFileById(form.getId());
+  file.moveTo(carpeta);
+  return form;
+}
+
+function crearFormularios(){
+  var carpeta = DriveApp.createFolder('Finanzas Operativas · Formularios de repaso');
+  var autor = 'Material de repaso preparado por el tutor José Antonio Sola · PYMEX Sevilla 2026.';
+  var salida = [];
+  BANCO.modulos.forEach(function(m){
+    var f = crearForm_('Finanzas Operativas · ' + m.titulo,
+      autor + '\nEntrenamiento por módulo (' + m.preguntas.length + ' preguntas). Ten calculadora a mano: las preguntas marcadas [cálculo] requieren operar. Al enviar verás tu nota y la explicación de cada respuesta.',
+      m.preguntas, carpeta);
+    salida.push({titulo: m.titulo, url: f.getPublishedUrl(), editar: f.getEditUrl()});
+  });
+  BANCO.simulacros.forEach(function(s){
+    var f = crearForm_('Finanzas Operativas · ' + s.titulo + ' (15 min)',
+      autor + '\nSIMULACRO DE EXAMEN: 15 preguntas en 15 minutos, como el examen real. Pon un cronómetro antes de empezar, no mires los apuntes y contesta todas. Al enviar verás tu nota y las explicaciones.',
+      s.preguntas, carpeta);
+    salida.push({titulo: s.titulo, url: f.getPublishedUrl(), editar: f.getEditUrl()});
+  });
+  salida.forEach(function(x){ Logger.log(x.titulo + '\n  Compartir: ' + x.url + '\n  Editar:    ' + x.editar); });
+  Logger.log('Carpeta en Drive: ' + carpeta.getUrl());
+}

@@ -1,0 +1,141 @@
+<!-- ===================== MÓDULO 3 · OFIPRO ===================== -->
+<section class="page" id="m3-ofipro" data-title="Módulo 3 · Ofipro">
+  <span class="badge-mod">MÓDULO 3 · Sesión 3 nov</span>
+  <div class="case-head"><h1>La inversión en clientes · Distribuidora Ofipro</h1><span class="pill warn">Cuentas a cobrar</span></div>
+  <p><b>La empresa:</b> distribuidora de material de oficina. En mayo de 2013 su director general lee el <b>informe comercial</b> (tipo Informa/axesor) que un amigo, director financiero de un proveedor clave, le ha enviado: le sorprende lo mucho que se puede saber de su empresa… y lo mal que sale en él. Ventas cayendo, márgenes bajando, impagados creciendo.</p>
+  <table>
+    <tr><th>Ofipro (miles €)</th><th class="num">2009</th><th class="num">2010</th><th class="num">2011</th><th class="num">2012</th></tr>
+    <tr><td>Ventas</td><td class="num">3.500</td><td class="num">3.115</td><td class="num">2.866</td><td class="num">2.522</td></tr>
+    <tr><td>Margen bruto / ventas</td><td class="num">45 %</td><td class="num">43 %</td><td class="num">41,5 %</td><td class="num">38 %</td></tr>
+    <tr><td>Fallidos / ventas</td><td class="num">0,5 %</td><td class="num">1 %</td><td class="num">2,5 %</td><td class="num">3,5 %</td></tr>
+    <tr><td>EBITDA / ventas</td><td class="num">18,4 %</td><td class="num">16 %</td><td class="num">12,7 %</td><td class="num">5,8 %</td></tr>
+    <tr><td>Días de cobro</td><td class="num">116</td><td class="num">124</td><td class="num">127</td><td class="num">141</td></tr>
+    <tr><td>Días de existencias</td><td class="num">139</td><td class="num">155</td><td class="num">179</td><td class="num">202</td></tr>
+    <tr><td>Deuda bancaria / EBITDA</td><td class="num">3,4</td><td class="num">4,0</td><td class="num">5,5</td><td class="num">14,3</td></tr>
+    <tr><td>Resultado neto</td><td class="num">320</td><td class="num">201</td><td class="num">75</td><td class="num">−114</td></tr>
+  </table>
+  <p><b>Lectura:</b> gana menos (margen y fallidos), gestiona peor (cobro y existencias) y la deuda se vuelve insostenible respecto al EBITDA. Las tres causas a la vez.</p>
+
+  <h2>Tratar a los clientes como una inversión</h2>
+  <div class="steps">
+    <div class="step on"><div class="num">1</div><b>Decidir</b><small>¿le vendo a crédito?</small></div>
+    <div class="step on"><div class="num">2</div><b>Limitar</b><small>¿cuánto riesgo le doy?</small></div>
+    <div class="step on"><div class="num">3</div><b>Cuidar</b><small>seguimiento y cobro</small></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h4>¿Merece crédito un cliente?</h4><p>Pesan: la <b>experiencia previa</b> con él, su <b>información financiera</b> (informes comerciales, cuentas, RAI/ASNEF, CIRBE si es posible), los <b>propietarios</b> y el <b>sector</b>. Cada empresa decide cuál pesa más; un scoring ponderado ayuda a ser consistente.</p></div>
+    <div class="card"><h4>¿Cómo cobrar mejor?</h4><ul class="clean"><li>Seguimiento de clientes: que se cumpla el procedimiento.</li><li>Descuento por pronto pago (¡ojo a su coste!).</li><li>Elegir clientes y fijar límites.</li><li>Seguro de crédito (aseguradora).</li><li>Medio de cobro que no deje la iniciativa al cliente (domiciliación, confirming, pagaré con vencimiento…).</li></ul></div>
+  </div>
+  <div class="key"><b>El proceso de venta acaba con el cobro.</b> No separar Venta → Concesión de crédito → Cobro: separar facilita eludir responsabilidades. Involucrar a comerciales, financieros y contables. Un buen servicio es el mejor sistema anti-impagos: <b>retrasar el pago es la forma más habitual de quejarse</b> de un mal servicio.</div>
+  <div class="warn"><b>Por qué falla el seguimiento</b> (es la fase que más insatisfacción causa, aunque solo requiere rigor): la periodicidad de revisión no se cumple; no hay responsable o es alguien que no conoce al cliente; no se toman las decisiones previstas ante incidencias (dejar de vender); se decide pero no se ejecuta (no se avisa al vendedor); se acumulan incidencias y excepciones.</div>
+
+  <div class="sim" id="sim-limite">
+    <div class="sim-h"><b>Simulador · Límite de crédito: ¿cuánto tardo en recuperar un impago?</b><span class="pill">interactivo</span></div>
+    <div class="sim-b"><div class="ctrl" id="sl-ctrl"></div><div><div class="kpis" id="sl-kpis"></div><div id="sl-verdict"></div></div></div>
+  </div>
+  <p>La pérdida real de un impago <b>no es la venta entera, sino el coste</b> de lo entregado (mercancía, logística, comercial, financiero). Y para recuperarla hay que vender a ese mismo cliente (o a otros) durante meses: pérdida potencial ÷ margen de contribución anual del cliente.</p>
+
+  <div class="sim" id="sim-pp">
+    <div class="sim-h"><b>Simulador · Coste del descuento por pronto pago (TAE)</b><span class="pill">interactivo</span></div>
+    <div class="sim-b"><div class="ctrl" id="sp-ctrl"></div><div><div class="kpis" id="sp-kpis"></div><div id="sp-verdict"></div></div></div>
+  </div>
+  <div class="formula">Coste período = d / (1 − d)      TAE = (1 + d/(1−d))^(365/días adelantados) − 1</div>
+
+  <div class="sim" id="sim-score">
+    <div class="sim-h"><b>Herramienta · Scoring de clientes (ponderación del caso)</b><span class="pill">interactivo</span></div>
+    <div class="sim-b"><div class="ctrl" id="ss-ctrl"></div><div><div class="kpis" id="ss-kpis"></div><div id="ss-verdict"></div></div></div>
+  </div>
+  <h3>¿Seguir con la aseguradora de crédito?</h3>
+  <p>A favor: transfiere parte del riesgo, aporta información y disciplina (límites por cliente), facilita financiación. En contra: coste de la prima, franquicias, no cubre clientes "no clasificados". Decisión: comparar el coste con los fallidos evitados (en Ofipro los fallidos ya son el 3,5 % de las ventas).</p>
+  <h3>Previsión con medidas (ventas 2013 −10 %)</h3>
+  <p>En la sesión se proyectaron las medidas: reducir 40 días el cobro y 50 días las existencias, pagar a 90 días, aplicar pronto pago a parte de las ventas y bajar fallidos. Resultado: las NOF caen de ~1,36 M€ a ~0,96 M€ y se liberan ~0,4 M€ para reducir deuda, aunque el resultado sigue siendo negativo: <b>las medidas de circulante dan caja, pero no arreglan la rentabilidad</b>.</p>
+  <div class="nextprev"><a class="btn ghost" href="#m2-ferrer">← Muebles Ferrer</a><a class="btn" href="#m4-banco">Módulo 4: el banco →</a></div>
+</section>
+
+<!-- ===================== MÓDULO 4 · BANCO ===================== -->
+<section class="page" id="m4-banco" data-title="Módulo 4 · Envases de Levante">
+  <span class="badge-mod">MÓDULO 4 · Sesión 9 nov</span>
+  <div class="case-head"><h1>Financiación bancaria · Envases de Levante (A y B)</h1><span class="pill info">Papel: comité de riesgos</span></div>
+  <p><b>La situación:</b> febrero de 2010. El comité regional de riesgos del Banco Ahorro (directora de riesgos, analista y director de sucursal) estudia la solicitud de financiación de Edel, S.L., fabricante de envases de poliestireno expandido (EPS). Era cliente con cuenta abierta pero <b>sin movimientos significativos ni operaciones</b>. Pide dinero para <b>maquinaria</b> (bloquera y línea de corte) para entrar en un nuevo segmento: EPS para obra civil. En el caso (B) llegan tarde el informe de solvencia y los datos de 2009.</p>
+  <div class="facts">
+    <div class="fact"><small>Ventas 2007 → 2008</small><b>6,5 → 4,7 M€ (−26 %)</b></div>
+    <div class="fact"><small>Fondos generados 2008</small><b>256 mil € (Bº + amort.)</b></div>
+    <div class="fact"><small>EBITDA / intereses 2008</small><b>3,3×</b> (antes 11–14×)</div>
+    <div class="fact"><small>EBIT / intereses 2008</small><b>1,04×</b></div>
+    <div class="fact"><small>FM 2007 → 2008</small><b>−1.220 → +53 mil €</b> (ampliación de capital + deuda LP)</div>
+    <div class="fact"><small>Acreedores LP sin explicar</small><b>697 mil €</b></div>
+  </div>
+  <h2>Cómo analiza el comité de riesgos</h2>
+  <div class="grid g2">
+    <div class="card"><h4>1. Antecedentes e historia</h4><ul class="clean"><li><b>Negocio:</b> ¿a qué se dedica?, líneas, ventaja competitiva, clientes (¿dependencia de uno solo?), perspectivas.</li><li><b>Accionistas:</b> ¿implicados?, ¿pueden aportar?, ¿lo han hecho?, ¿han cumplido? Al banco le gusta que los socios "crean en su proyecto"… ojo con las aportaciones recurrentes.</li><li><b>Deudas contraídas:</b> balance, <b>CIRBE</b> (deuda agregada), <b>pool bancario</b> (deudas y condiciones por entidad). Partidas sin explicar → anticiparse: <b>transparencia</b>.</li></ul></div>
+    <div class="card"><h4>2. Motivo de la inversión</h4><ul class="clean"><li>¿Para qué quiere el dinero? ¿Conocen ese negocio? ¿Es el momento? ¿Diversifican de verdad?</li><li>El banco no sabe más que la empresa de su negocio.</li><li>Subvención pendiente: se puede <b>pignorar</b>. ¿Préstamo o leasing?</li></ul>
+    <h4>3. Situación financiera actual</h4><ul class="clean"><li>Al banco le preocupa más la <b>generación de caja</b> que el EBITDA.</li><li>¿Gana bastante? Beneficios muy bajos, materia prima ligada al petróleo.</li><li><b>Fondos generados</b> (Bº neto + amortizaciones): ¿cubren el servicio de la deuda? → <b>capacidad de pago</b>.</li></ul></div>
+  </div>
+  <div class="card"><h4>4. Otras cuestiones</h4>
+    <ul class="clean">
+      <li><b>Rating / scoring:</b> cada entidad tiene el suyo; no solo decide si se concede, también afecta al <b>precio</b>.</li>
+      <li>Solo las operaciones relevantes llegan al comité y le dedican poco tiempo: <b>toda la información que se aporte anticipadamente, mejor</b>.</li>
+      <li>Cuidar la relación: cuidar la caja, pagar a tiempo, <b>operatividad/transaccionalidad</b> (usar el banco, no tener una cuenta sin movimiento), <b>diversificar</b> (más de una entidad, más de una persona).</li>
+      <li><b>Garantías:</b> el banco siempre intentará que se aporten; no ofrecerlas si no las piden. <b>El banco quiere que le devuelvan el dinero, no quedarse bienes: la garantía es el plan B.</b></li>
+    </ul></div>
+  <div class="key"><b>La pregunta que hay que contestar:</b> ¿podrá la empresa atender en buenas condiciones la deuda? ¿tendrá dinero para pagar a tiempo? Desde la empresa: ¿cómo plantear la solicitud?, ¿qué números presentar?, ¿a qué entidad y a qué persona dirigirse?</div>
+
+  <div class="sim" id="sim-banco">
+    <div class="sim-h"><b>Simulador · Las ratios que mira el banco (semáforo)</b><span class="pill">interactivo</span></div>
+    <div class="sim-b"><div class="ctrl"><div class="presets" id="sb-presets"></div><div id="sb-ctrl"></div></div><div><div class="kpis" id="sb-kpis"></div><div id="sb-verdict"></div></div></div>
+  </div>
+  <p class="tip">Los umbrales del semáforo son orientativos (cada banco y sector tiene los suyos): deuda/EBITDA &lt; 3 cómodo, 3–5 vigilancia, &gt; 5 tenso; cobertura EBITDA/intereses &gt; 5 cómodo, &lt; 2 tenso.</p>
+  <div class="nextprev"><a class="btn ghost" href="#m3-ofipro">← Ofipro</a><a class="btn" href="#m4-clarity">Clarity →</a></div>
+</section>
+
+<!-- ===================== CLARITY ===================== -->
+<section class="page" id="m4-clarity" data-title="Módulo 4 · Clarity">
+  <span class="badge-mod">MÓDULO 4 · Sesión 23 nov</span>
+  <div class="case-head"><h1>Deuda vs capital · Clarity (Quimitex)</h1><span class="pill info">Papel: inversor</span></div>
+  <p><b>La empresa:</b> Quimitex, empresa familiar de productos químicos para estampación textil (familia Pineda). Su negocio tradicional se está acabando por la deslocalización textil al sudeste asiático y la obsolescencia. Han desarrollado <b>Clarity</b>, un producto mejor (definición, velocidad, sostenibilidad) con estrategia de volumen y precio, y la demanda es <b>10 veces su capacidad</b>. Febrero de 2006: necesitan una <b>planta de 3 M€</b>. El capital riesgo ha dicho que no.</p>
+  <div class="grid g2">
+    <div class="card"><h4>Opción del hijo: capital</h4><p>Entrada de un <b>competidor</b> que aporta el capital: <b>10.000 acciones nuevas a 300 €</b> (3 M€). A ese precio, las 20.000 acciones actuales valen <b>6 M€</b>, y el nuevo socio tendría el <b>33 %</b>.</p></div>
+    <div class="card"><h4>Opción del padre: deuda</h4><p>Pedir el dinero al banco: no quiere nuevos socios (y menos un competidor) ni arriesgar los ahorros familiares. Pero… ya hay deuda: en 2005 la deuda total es ~3,9 M€ con un EBITDA de solo 185 mil € (<b>&gt; 20 veces</b>). Aún no se han recuperado del préstamo anterior.</p></div>
+  </div>
+  <h3>Preguntas clave</h3>
+  <ul class="clean">
+    <li><b>¿Tienen capacidad para más deuda?</b> La deuda anterior condiciona. Con 3 M€ más, la deuda/EBITDA de 2007 sería alta y los primeros años el flujo libre es negativo.</li>
+    <li><b>¿Cómo calcula el nuevo socio su rentabilidad?</b> Por <b>dividendo</b> (p. ej. 5 %: ¿puede pagarlo Quimitex?) o por <b>plusvalía</b> (valor futuro de las acciones: hay que crear valor). <i>Regla: repartir dividendos a los accionistas es muy importante.</i></li>
+    <li><b>¿Por qué quiere entrar un competidor?</b> Acceso a la tecnología/producto, control del mercado, sinergias… ¿aportará valor o se lo llevará?</li>
+    <li><b>¿Por qué no entró el capital riesgo?</b> Riesgo muy alto (negocio en transición, deuda previa, dependencia de un solo producto), dificultad de salida y control familiar.</li>
+    <li>Como prestamista te protegen el contrato, las garantías y la prioridad de cobro; como accionista, el control (consejo, pactos) y el potencial de revalorización.</li>
+  </ul>
+
+  <div class="sim" id="sim-clarity">
+    <div class="sim-h"><b>Simulador · ¿Deuda o capital? Mezcla la financiación de los 3 M€</b><span class="pill">interactivo</span></div>
+    <div class="sim-b"><div class="ctrl" id="sk-ctrl"></div><div><div class="kpis" id="sk-kpis"></div><svg class="chart" id="sk-chart" viewBox="0 0 640 260"></svg><div id="sk-verdict"></div></div></div>
+  </div>
+  <div class="formula">Valor acciones = Precio × Nº acciones      % nuevo socio = Nuevas / (Antiguas + Nuevas)      Valor empresa (EV) = Acciones + Deuda      Múltiplo = EV / EBITDA</div>
+  <div class="nextprev"><a class="btn ghost" href="#m4-banco">← Envases de Levante</a><a class="btn" href="#m4-flujos">Flujos de caja →</a></div>
+</section>
+
+<!-- ===================== FLUJOS ===================== -->
+<section class="page" id="m4-flujos" data-title="Módulo 4 · Flujos de caja">
+  <span class="badge-mod">MÓDULO 4</span>
+  <h1>La caja como criterio para decidir</h1>
+  <p>Beneficio contable ≠ generación de caja. Para evaluar decisiones de negocio, inversiones y alternativas de financiación usamos <b>flujos de caja</b>. Estas son las cuatro "fotos" del dinero que han salido en el curso:</p>
+  <div class="grid g2">
+    <div class="card"><h4>1. Fondos generados (Envases, Carrefour)</h4><div class="formula">FG = Beneficio neto + Amortizaciones</div><p>Lo que "produce" el ejercicio antes de cambios de circulante. El banco lo compara con el servicio de la deuda. Restando dividendos → <b>autofinanciación</b>.</p></div>
+    <div class="card"><h4>2. ¿Genera dinero el negocio? (Ofipro)</h4><div class="formula">EBITDA − ΔNOF − Inversiones − Impuestos s/EBIT</div><p>Después: − devolución de deuda − intereses × (1 − t) − dividendos = <b>variación de caja</b>.</p></div>
+    <div class="card"><h4>3. Flujo de fondos libre (Clarity)</h4><div class="formula">FCF = BAIT × (1 − t) + Amortizaciones − ΔNOF − Inversiones</div><p>El dinero que genera el negocio <b>para todos los financiadores</b> (sin tener en cuenta cómo se financia).</p></div>
+    <div class="card"><h4>4. Flujo del accionista (Clarity)</h4><div class="formula">FFacc = Bº neto + Amort. − ΔNOF − Inversiones + ΔDeuda</div><p>Lo que queda para el <b>accionista</b> después de atender la deuda. Sirve para calcular la TIR del inversor.</p></div>
+  </div>
+  <h2>El estado de flujos / cuadro de financiación</h2>
+  <div class="flow">
+    <div class="box">Fondos generados<small>Bº + amort.</small></div><div class="arrow">−</div><div class="box">Dividendos</div><div class="arrow">=</div><div class="box gold">Autofinanciación</div><div class="arrow">+</div><div class="box">Deuda LP + capital</div><div class="arrow">−</div><div class="box">Inversiones</div><div class="arrow">=</div><div class="box gold">Δ FM</div><div class="arrow">−</div><div class="box">Δ NOF</div><div class="arrow">=</div><div class="box gold">Δ Caja / deuda CP</div>
+  </div>
+  <p>En el <b>cuadro de financiación</b> se comparan los balances de dos años: aumentos de activo y disminuciones de pasivo son <b>aplicaciones</b> (−); disminuciones de activo y aumentos de pasivo son <b>orígenes</b> (+). Siempre suman cero.</p>
+  <div class="card"><h4>Clarity: el flujo libre de los primeros años</h4>
+    <table><tr><th>miles €</th><th class="num">2006</th><th class="num">2007</th><th class="num">2008</th><th class="num">2009</th><th class="num">2010</th></tr>
+    <tr><td>BAIT(1−t) + amort.</td><td class="num">77</td><td class="num">753</td><td class="num">1.004</td><td class="num">1.346</td><td class="num">1.722</td></tr>
+    <tr><td>− Δ NOF</td><td class="num">−458</td><td class="num">−860</td><td class="num">−236</td><td class="num">−565</td><td class="num">−679</td></tr>
+    <tr><td>− Inversiones</td><td class="num">−3.000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+    <tr class="tot"><td>Flujo libre</td><td class="num">−3.381</td><td class="num">−107</td><td class="num">768</td><td class="num">781</td><td class="num">1.043</td></tr></table>
+    <p>Crecer al 20 % anual con NOF ≈ 20 % de ventas consume caja cada año: el proyecto es muy rentable "en beneficio", pero necesita financiación paciente al principio.</p></div>
+  <div class="nextprev"><a class="btn ghost" href="#m4-clarity">← Clarity</a><a class="btn" href="#m5">Módulo 5: síntesis →</a></div>
+</section>
